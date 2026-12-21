@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EZ Edge Editor support</title>
+<meta name="claude:search" content="Support and privacy page for EZ Edge Editor, an iPhone and iPad app for editing a keytar's sounds over Bluetooth MIDI. Visitors read how to connect, troubleshooting tips, and the privacy policy. Dark page with an orange accent, like an app help center.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f2,#0f1115);--panel:light-dark(#fff,#181b22);--ink:light-dark(#16171b,#eceef2);--dim:light-dark(#555a64,#a8adb8);--line:light-dark(#e1ddd8,#2a2e37);--accent:#ff5a36}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:radial-gradient(120% 140% at 50% 0%,#5a2416,#1a1214 55%,#0c0d11);color:#fff;padding:56px 20px 48px}
+header div,main{max-width:760px;margin:0 auto}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 12px;font-weight:800}
+header p{color:#d4d7de;margin:0;max-width:60ch}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+nav a{color:#fff;border:1px solid #ffffff40;border-radius:999px;padding:8px 16px;text-decoration:none}
+nav a:hover,nav a:focus-visible{border-color:var(--accent);outline:none}
+main{padding:24px 20px 64px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0}
+h2{font-size:24px;margin:0 0 10px}h3{font-size:17px;margin:18px 0 4px}
+p,li{color:var(--dim)}strong{color:var(--ink)}a{color:var(--accent)}
+ol,ul{padding-left:1.2em}li{margin:4px 0}
+footer{color:var(--dim);font-size:14px;max-width:760px;margin:0 auto;padding:0 20px 40px}
+</style></head><body>
+<header><div>
+<h1>EZ Edge Editor</h1>
+<p>A simple editor for the AX-Edge keytar on iPhone and iPad. Here is how to connect, what to try when something goes wrong, and how the app treats your data.</p>
+<nav><a href="#connect">Connect</a><a href="#help">Troubleshooting</a><a href="#privacy">Privacy policy</a></nav>
+</div></header>
+<main>
+<section id="connect"><h2>Connect your keytar</h2>
+<ol>
+<li>Turn on the AX-Edge.</li>
+<li>Open EZ Edge Editor and tap <strong>Pair over Bluetooth</strong>.</li>
+<li>Pick the AX-Edge from the list, then tap <strong>Done</strong>. The app connects on its own from then on.</li>
+</ol>
+<p>A USB-C MIDI cable works too. No keytar nearby? Tap <strong>Try with a simulated keytar</strong> to explore everything in Demo mode.</p>
+</section>
+<section id="help"><h2>Troubleshooting</h2>
+<h3>The app doesn't connect</h3>
+<p>Make sure Bluetooth is on, and that no other app or computer is connected to the keytar over Bluetooth at the same time. Then open <strong>Tools › Connection</strong> and run the connection check, which tells you what is wrong.</p>
+<h3>An echo or delay won't go away</h3>
+<p>Open <strong>Sound › Effects</strong>. "Effects in this program" lists everything that can add an echo, including a tone's own built-in effect, with an on/off switch for each.</p>
+<h3>Global changes are lost after power off</h3>
+<p>Some system settings need to be written on the keytar itself (SYSTEM › WRITE) to survive a power cycle.</p>
+<h3>Keep a backup</h3>
+<p><strong>Tools › Backup</strong> saves all 320 programs and global settings to a file you choose, and restores them later.</p>
+</section>
+<section id="privacy"><h2>Privacy policy</h2>
+<p><strong>EZ Edge Editor collects no data.</strong> It has no accounts, no analytics, no ads and no tracking, and it sends nothing over the internet.</p>
+<ul>
+<li><strong>Bluetooth</strong> is used only to talk to your keytar over MIDI.</li>
+<li><strong>Your settings</strong> (favorites and preferences) stay on your device.</li>
+<li><strong>Backups and exported programs</strong> are saved only where you choose to save or share them.</li>
+</ul>
+<p>If this ever changes, this policy will be updated before the app changes. Last updated December 21, 2026.</p>
+</section>
+</main>
+<footer>EZ Edge Editor is an independent app. It is not made, endorsed or supported by Roland Corporation. Roland and AX-Edge are trademarks of Roland Corporation.</footer>
+</body></html>
