@@ -172,7 +172,8 @@ body.demo .notDemo{display:none}
 .banner{background:color-mix(in srgb,var(--accent2) 14%,var(--bg));border:1px solid color-mix(in srgb,var(--accent2) 45%,var(--bg));color:var(--text);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:13px}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#000d;color:#fff;border:1px solid var(--line);padding:9px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
 .toast.show{opacity:1}
-.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:60vh;color:var(--dim);text-align:center}
+.bthelp{max-width:460px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 14px;font-size:14px;line-height:1.5} .bthelp summary{cursor:pointer;color:var(--soft);font-weight:600} .bthelp ol{margin:10px 0;padding-left:20px} .bthelp li{margin:5px 0} .bthelp p{margin:8px 0 2px}
+.empty{box-sizing:border-box;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:60vh;color:var(--dim);text-align:center}
 .empty h2{color:var(--text);margin:0}
 
 .advOnly{display:none!important} body.adv .advOnly{display:revert!important}
@@ -436,6 +437,7 @@ html.ios #btnConnect{display:none}
       <div class="iosOnly" style="flex-direction:column;gap:12px;align-items:center"><div>Turn the keytar on, tap <b>Pair over Bluetooth</b> and pick AX-Edge from the list.<br>It connects by itself after that.</div><button class="primary" id="btnBT2">Pair over Bluetooth</button></div>
       <div class="row" style="justify-content:center"><button class="primary" id="btnConnect2" onclick="connect()">Connect keytar</button><button id="btnDemo2">▶ Try with a simulated keytar</button></div>
       <div class="hint" id="emptyHint" role="status"></div>
+      <details class="bthelp" id="btHelp"><summary>Connect over Bluetooth on a Mac</summary><ol><li>Close EZ Edge Editor on your iPhone or iPad, so it isn't using the keytar's Bluetooth.</li><li>On the keytar, press MENU/WRITE, choose SYSTEM, and set Bluetooth to ON.</li><li>On the Mac, open <b>Audio MIDI Setup</b> and choose <b>Window › Show MIDI Studio</b>.</li><li>Click <b>Configure Bluetooth</b> in the toolbar, then <b>Connect</b> next to the keytar.</li><li>Come back to this page in Chrome or Edge and press <b>Connect keytar</b>.</li></ol><p>On Windows, use a USB cable.</p></details>
       <div class="hint"><span id="storeHint">On iPhone or iPad, use the <a href="https://apps.apple.com/app/id6850044964" style="color:var(--accent)">free app</a>. </span><a href="../" style="color:var(--accent)">Help and privacy</a><br>An independent editor, not made or endorsed by Roland Corporation.</div>
     </div>
     <div id="editor" style="display:none">
@@ -2145,7 +2147,7 @@ const nameAt = base => { let s=''; for(let i=0;i<16;i++){ const c=mem.get(base+i
 let identity=null;
 function noMidiHint(){
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints>1);
-  if(ios){ document.querySelector('#empty .desktopOnly').textContent='Pick the simulated keytar to look around.'; $('btnConnect').style.display=$('btnConnect2').style.display='none'; $('storeHint').style.display='none'; }
+  if(ios){ document.querySelector('#empty .desktopOnly').textContent='Pick the simulated keytar to look around.'; $('btnConnect').style.display=$('btnConnect2').style.display='none'; $('storeHint').style.display=$('btHelp').style.display='none'; }
   $('emptyHint').innerHTML = ios? 'Browsers on iPhone and iPad can\'t reach MIDI devices. To edit a real keytar here, get the <a href="https://apps.apple.com/app/id6850044964" style="color:var(--accent)">free app</a>. The simulated keytar works in this browser.'
     : 'This browser can\'t reach MIDI devices. Open this page in <b>Google Chrome</b> or <b>Microsoft Edge</b> to connect your keytar. The simulated keytar works in any browser.';
 }
@@ -2161,7 +2163,7 @@ async function connect(){
     else if(!connected && !handshaking && inPort && outPort) handshake();
   };
   fillPorts(true);
-  if(!inPort||!outPort){ status('No AX-Edge found','wait'); if(IOS){ $('emptyHint').innerHTML='No keytar yet. Tap <b>Pair over Bluetooth</b>, choose AX-Edge, then come back.'; return; } $('emptyHint').innerHTML='No AX-Edge MIDI port found. Check the USB cable and that the keytar is on, or pick the ports in <b>Tools › Connection</b>.<br>(Bluetooth on a Mac: pair it in <i>Audio MIDI Setup → MIDI Studio → Bluetooth</i> first.)'; return; }
+  if(!inPort||!outPort){ status('No AX-Edge found','wait'); if(IOS){ $('emptyHint').innerHTML='No keytar yet. Tap <b>Pair over Bluetooth</b>, choose AX-Edge, then come back.'; return; } $('emptyHint').innerHTML='No AX-Edge MIDI port found. Check the USB cable and that the keytar is on, or pick the ports in <b>Tools › Connection</b>.<br>(Using Bluetooth? Follow the steps under <b>Connect over Bluetooth on a Mac</b> first.)'; return; }
   await handshake();
 }
 function portList(map){ return [...map.values()]; }
