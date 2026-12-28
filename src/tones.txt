@@ -1,0 +1,1394 @@
+@Synth Lead
+AX Classic Lead
+AX Jupiter Ld 1
+Alpha Split
+AX Warm Lead
+AX Saw Lead 1
+AX Saw Lead 2
+Edge Boost
+AX Delayed Lead
+Follow Me
+HPF Mod Lead
+Hot Coffee
+Phase Lead
+Porta Saw Lead
+Windy Lead
+Pulstar Lead
+Dist TB Lead
+GR-300 Lead 1
+GR-300 Lead 2
+AX Saw Lead 3
+AX Saw Lead 4
+Bright Pulse
+AX Waspy Lead
+Bright Square
+Simple Square
+Square Edge
+X-Mod Lead
+AX 5th Saw Lead
+Oct Solid Saw
+Oct Saw Lead
+AX Fat GR Lead
+Oct Juice
+AX Juicy Lead
+Square Stack
+7th Stack Lead
+Oct Square
+Tri Stack
+Digi Lead
+Fireball Lead
+AX Jupiter Ld 2
+AX Saw Lead 5
+Pro Fat Lead
+Mid Saw Lead
+Reso Saw Lead
+AX Square Lead
+Simple Tri Lead
+2 krazy Soft
+AX Ramp Lead
+Pulse Lead 1
+Pulse Lead 2
+Digi-Rip Lead
+Theramax
+On Air Lead
+Air Lead
+AX Soft Lead
+Soft Sqr Lead
+Tri Lead 1
+Tri Lead 2
+Solo Nz Peaker
+Whistle Lead
+AX Spooky Lead
+Sine Lead 1
+Sine Lead 2
+Simple Sine
+Sine Atk Lead
+Dist Stack
+Buzz Saw
+Buzz Nation
+OSC Sync 1
+OSC Sync 2
+OSC Sync 3
+OSC Sync 4
+AX Sync Lead
+Sync Lead
+Sync Tank
+2 krazy Bright
+Dist Sync Lead
+Oct Sync
+Sync Mod
+Metal Sync Lead
+Saw Cross
+Unison Lead
+Unison Fat Mod
+Oct Stack
+Unison Soft
+Growl Lead
+Super Saw Lead
+Unison Reso
+Hoover Lead
+Vintage Lead
+Hardstyle
+Vowel /Mod
+@Synth Bass
+Saw Boost Bs
+Hard House Bs
+Rubber Bs 1
+Punch MG Bs
+Rubber Bs 2
+Spike Bass
+Fat MG Bass
+AX Reso Bass 1
+TB Dist Bass
+MKS-50 SBs
+AX Alpha Bass
+AX MG Bass 1
+AX Modular Bs 1
+Acdg Bass
+7th Stack Bass
+101 Bass
+Compu Bs
+Fat Analog Bs
+Rubber Bs 3
+Long Sweep Bs
+MG Deep Bass
+Round Bass
+AX Reso Bass 2
+AX MG Bass 2
+Juno Sqr Bs
+Reso Sqr Bass
+TB Sqr Sweep Bs
+AX Reso Bass 3
+Detune Tri Bs
+Triangle Bass
+Sine Bass
+AX Garage Bass
+Monster Bs
+AX Modular Bs 2
+Unison Bass 1
+Unison Bass 2
+Unison Atk Bs 1
+Unison Atk Bs 2
+Unison Atk Bs 3
+Lazor Bass
+Nz Sync Bass
+Dist Bass
+Delta Bass
+Sine Bend Dn Bs
+A-i-e-i Bs
+Dist Atk Bs
+@Ac.Bass
+Acoustic Bs 1
+Acoustic Bs 2
+@E.Bass
+Finger E Bs 1
+Finger E Bs 2
+Finger E Bs 3
+Finger E Bs 4
+Pick Bass 1
+Pick Bass 2
+AX Fretless Bs
+AX Slap Bass
+@Synth Pad/Strings
+AX JP Strings
+OB Strings
+106 Strings
+AX Syn Strings 1
+PW Paradise
+AX Syn Strings 2
+Soft Saw Pad
+Juno P13 Str
+5th DLA Pad
+Nu Epic Pad
+PWM Basic Pad
+PWM Hard Pad
+Sawtooth Str
+PWM Soft Pad 1
+Soft Pad 1
+PWM Soft Pad 2
+PWM Soft Pad 3
+Soft Pad 2
+Chorus Pad
+AX Hollow Pad
+AX Heaven Pad
+Shimmer Pad
+Scape Pad
+Str of Breath
+Angels Pad
+JX Strings
+PWM Sweep Pad 1
+PWM Sweep Pad 2
+Trance Sweep Pad
+Phase Pad
+Cosmic Rays
+Phase Super Saw
+Phase PWM Pad
+AX Voyager
+Bend Pad
+Tuned Nz 1
+Tuned Nz 2
+Tuned Nz 3
+@Ensemble Strings
+Strings 1
+Strings 2
+AX Mood Strings
+AX 60s Strings
+AX Small Strings
+Tape Strings
+AX Strings Stacc
+AX Pizzicato
+D-50 Pizz
+@Solo Strings
+AX Violin
+AX Viola
+AX Cello
+AX Contrabass
+@Synth PolyKey
+Square Saw
+Juno SAW
+Filter Env Key
+Mini Growl
+Round SQR
+SQR Atk Pop
+Touchy Key
+Poly Synth 1
+Poly Synth 2
+Poly Synth 3
+Ox Synth
+Trance Synth
+Super Saw Key 1
+Super Saw Key 2
+AX Digitaless
+S-Saw Stac Pluck
+Syn Vox Key
+Freeze Synth
+Mallet Pipes
+Saw Pluck
+PW Pluck
+Super Saw Pluck
+Echo Pluck
+AX Vintage Key
+Poly Synth 4
+AX Saws Key
+Sync staccato
+AX Analog Dream
+@Synth Bellpad
+AX Dreaming Box
+D-50 Fantasia
+AX Fantasia
+AX Stacc Heaven
+AX Org Bell
+@Bell
+FM Sparkles
+Snowflakes
+X-Mod Bell 1
+X-Mod Bell 2
+AX Tubular Bells
+@Synth Seq/Pop
+Short Sqr Pluck
+7th Stack Seq
+8th Stack Seq
+MG Thumper
+PW-Echo Seq
+Syn Atk Pluck
+@Synth Brass
+106 Brass
+AX Analog Brass
+80s Brass 1
+Wide Syn Brass
+Juno Brass
+Poly Brass 1
+Poly Brass 2
+Syn Brass 1
+Juno P18 Brass
+Apolis Brass
+AX JP Brass
+Oct Brass
+AX Soft Syn Brs
+Bright Syn Brass
+Filter Env Brass
+80s Brass 2
+80s Brass 3
+Syn Brass 2
+Soft Brass 1
+Soft Brass 2
+Reso Soft Brass
+AX Warm Syn Brs
+AX FM Brass
+@Ensemble Brass
+Brass Sect
+Soft Ac Brass
+Sax Section 1
+Sax Section 2
+AX Brass Atk
+@Solo Brass
+Trumpeter
+AX Romantic Tp
+AX Mute Trumpet
+AX Trombone
+@Sax
+AX Soprano Sax
+AX Alto Sax
+AX Tenor Sax
+Breathy Sax
+AX Baritone Sax
+@Ac.Piano
+AX Piano
+Mono Piano
+@Pop Piano
+JD-800 Piano
+AX Honky-tonk
+DNC Piano
+Blend Piano
+E-Grand
+Metal Key
+@E.Piano1
+Dyno EP
+Stage EP
+AX Vintage EP
+Phase EP 1
+Phase EP 2
+Phase Stage
+AX Tremolo EP
+Psycho EP
+SA EP
+Wurly EP
+Dist Wurly
+@E.Piano2
+FM EP 1
+FM EP 2
+@Harpsichord
+AX Harpsichord
+@Clav
+AX Clav 1
+AX Clav 2
+Twah Clav
+Phase Clav
+AX Pulse Clav 1
+AX Pulse Clav 2
+Sweepin Clav
+@E.Organ
+Lord Organ 1
+Lord Organ 2
+Perc Rotary Org
+Rotary Org 1
+Rotary Org 2
+Rotary Org 3
+Old Fashion
+Vintage Organ 1
+Vintage Organ 2
+VK Organ 1
+VK Organ 2
+D-Bars 1
+D-Bars 2
+D-Bars 3
+D-Bars 4
+D-Bars 5
+Dist Organ
+Juno P14 Organ
+D-50 Organ
+@Pipe Organ
+PositiveOrg /Mod
+Grand Pipes
+@Accordion
+AX Musette
+@Harmonica
+AX Harmonica
+@Flute
+Pop Flute
+Pan Pipes
+Pan Pipes Breath
+Bag Shaku Lead
+AX Shakuhachi
+@Recorder
+AX Recorder
+@Mallet
+AX Vibraphone
+AX Marimba
+AX Xylophone
+AX Steel Drums
+AX Ethno Keys
+@Ac.Guitar
+AX Nylon Gtr 1
+AX Nylon Gtr 2
+AX Nylon Gtr 3
+Folk Gtr 1
+Folk Gtr 2
+Folk Gtr 3
+Steel Gtr Wide
+12-str Guitar
+@E.Guitar
+Jazz Gtr
+AX Clean Guitar
+Pick Guitar
+ST Guitar
+Funk Gtr
+Wah E.Gtr /Mod
+@Dist.Guitar
+Dist Gtr 1
+Searing Gtr 1
+Searing Gtr 2
+Searing Gtr 3
+Dist Fingerz
+Dist Gtr 2
+Digi Dist Gtr
+Fuzz Lead
+Oct Searing Gtr
+MS1959 II
+MS1959 I
+Metal Lead
+COSM Searing 1
+COSM Searing 2
+OD-2 Turbo
+Guitar Rip
+@Plucked/Stroke
+Santur Stack
+AX Koto
+AX Shamisen
+AX Sitar
+AX Harp
+AX Aerial Harp
+Lost Paradise
+AX Kalimba
+@Pulsating
+World X
+Xadecimal
+Metal Sync
+5th Stack
+HPF Tap
+Auto Pluck
+Step Beat
+Side Chain Bass
+Side Chain Pad
+Step Slicer 1
+Step Slicer 2
+Step Slicer 3
+Step Slicer 4
+Step Slicer 5
+Step Slicer 6
+Step Slicer 7
+Step Slicer 8
+Step Slicer 9
+Wobble
+Transition 1
+Transition 2
+Oct Play
+Bass Seq
+Dist Cutter
+Rhythm 1
+Rhythm 2
+TB Loop
+Step Refrain
+@Synth FX
+Pop up
+HPF Down
+Riser
+Accelerate
+Nz Sweep Dn
+Nz Sweep Up
+Chiptuner
+Bit Walker
+Ring Mod 1
+Ring Mod 2
+Ring /Mod
+X-Mod Driver
+Kick/Snare
+@Hit
+AX Orchestra Hit
+AX Bass Hit
+AX 6th Hit
+AX Tao Hit
+Min7 Hit
+AX Major 7
+@Vox/Choir
+AX Choir 1
+AX Choir 2
+Angels Choir
+Vox Pad 1
+U-Ahs /Mod
+Vox Pad 2
+Oh-Aah /Mod
+AX Aerial Choir
+AX Jazz Scat
+Jazz Doos
+Bop Voice
+Pop Voice
+AX Synth Voice
+VP-330 Choir
+Syn Vox 1
+Syn Vox 2
+Org Vox
+Oohs Chord
+Vox Noise
+Sample Opera
+A E I O /Mod
+U-A /Mod
+Analog Vowel
+AX Analog Voice
+Voc.Ensemble
+Voc.Sub Choir 1
+Voc.Robot
+Voc.5th Stack
+Voc.VP-330
+Voc.Sub Choir 2
+Voc.Saw
+Voc.Noise
+@Ac.Piano
+Piano 1
+Piano 1 w
+Piano 1 d
+Piano 1 Bright
+Piano 1 Amp
+Piano 1 w 2
+Piano + Str 1
+Piano + Str 2
+Piano + Choir 1
+Piano + Choir 2
+Piano + Pad 1
+Piano + Pad 2
+Healing Piano
+Piano Vib
+Piano Dly
+Piano 2
+Piano 2 w
+JD Piano
+JD Piano w
+@E.Grand Piano
+Piano 3
+Piano 3 w
+Piano 3 w 2
+@Pop Piano
+Honky-tonk
+Honky-tonk w
+Honky-tonk w 2
+@E.Piano1
+E.Piano 1
+E.Piano 1 w
+E.Piano 1 Trem
+Detuned EP 1
+Vintage EP
+60s E.Piano
+60s E.Piano w
+60s E.Piano Trem
+Tremolo EP
+Tremolo EP w
+Curly Wurly
+Sinus EP
+@E.Piano2
+E.Piano 2
+E.Piano 2 w
+Detuned EP 2
+St.FM EP
+St.FM EP w
+EP Legend
+EP Legend w
+EP Phaser 1
+EP Phaser 2
+EP Phaser 3
+EP Belle
+@Harpsichord
+Harpsichord
+Coupled Harpsi.
+Harpsichord w
+Harpsichord w 2
+Harpsichord o
+@Clav
+Clav 1
+Clav 1 w
+Clav 1 Phaser
+Clav 2
+Clav 2 w
+Pulse Clav 1
+Pulse Clav 1 w
+Pulse Clav 1 w 2
+Pulse Clav 2
+Biting Clav
+Analog Clav
+@Celesta
+Celesta
+Celesta w
+@Mallet
+Glockenspiel
+Glockenspiel w
+@Plucked/Stroke
+Music Box
+Music Box w
+Pops Seq 1
+Pops Seq 1 Atk
+@Mallet
+Vibraphone
+Vibraphone w
+Vibraphone w 2
+Vibraphone Trem
+Jazz Vib
+Jazz Vib w
+Marimba
+Marimba w
+Marimba w 2
+Bs Marimba 1
+Bs Marimba 2
+Xylophone 1
+Xylophone 1 w
+Xylophone 1 w 2
+Xylophone 2
+Kalimbells
+Pops Seq 2
+Pops Seq 2 w
+Pops Seq 2 Atk
+Pops Seq 3
+Pops Seq 3 Atk
+Ethno Keys
+Ethno Keys Dly
+Toy Box
+@Bell
+Tubular Bells
+Tubular Bells w
+Church Bell
+Church Bell w
+Carillon
+Carillon w
+@Mallet
+Santur
+Santur w
+@E.Organ
+Organ 1
+Organ 1 Rtry
+Tremolo Organ
+Tremolo Organ w
+60s Organ
+60s Organ Cho
+Organ 2
+Organ 2 Rtry
+Ana Organ 1
+Ana Organ 1 Rtry
+Ana Organ 2
+Ana Organ 3
+Ana Organ 4
+Perc.Organ 1
+Perc.Organ 1Rtry
+Chorus Organ
+Perc.Organ 2
+E.Organ 1
+E.Organ 1 w
+E.Organ 1 Rtry
+E.Organ 2
+E.Organ 2 Trem
+E.Organ 3
+Mad Organ
+Rock Organ 1
+Rock Organ Amp
+Rock Organ 2
+Rock Organ w
+Full Organ Rtry
+Full Organ OD
+Rotary Organ
+Rotary Organ Cho
+@Pipe Organ
+Church Organ 1
+Church Organ 1 w
+Church Organ 2
+Church Organ 2 w
+Church Organ 3
+Church Organ 3 w
+@Reed Organ
+Reed Organ
+Reed Organ w
+@Pipe Organ
+Puff Organ
+Puff Organ w
+@Accordion
+Accordion 1
+Accordion 1 w
+Accordion 2
+Accordion It
+Vodkakordion
+@Harmonica
+Harmonica
+Harmonica w
+@Accordion
+Bandoneon
+Bandoneon w
+@Ac.Guitar
+Nylon Gtr 1
+Ukulele
+Nylon Gtr o
+Nylon Gtr 2
+Nylon Gtr w
+Nylon Gtr Amp
+Steel-str.Gtr
+Steel-str.Gtr w
+Steel-str.GtrAmp
+Steel-str.GtrDst
+Stl Gtr Trem
+12-str.Guitar
+12-str.Guitar w
+Mandolin
+Steel+Body
+Reso Guitar w
+Reso Guitar Amp
+@E.Guitar
+Jazz Guitar
+Jazz Guitar w
+Jazz Guitar Atk
+Hawaiian Gtr
+Clean Guitar
+Clean Guitar w
+Clean Gtr Chorus
+Chorus Gtr 1
+Soft Clean Gtr
+Soft Clean Gtr w
+Soft Clean Atk
+Soft Dist Gtr
+Mid Tone Gtr
+Mid Tone Gtr Dly
+Mid Tone GtrTrem
+Muted Guitar
+Muted Guitar w
+Muted Guitar Atk
+Muted Guitar Dst
+Funk Guitar 1
+Funk Guitar 2
+Chorus Gtr 2
+Chorus Gtr2 Echo
+Chorus Gtr2 Step
+@Dist.Guitar
+Overdrive Gtr 1
+Overdrive Gtr 2
+Overdrive Chorus
+Guitar Pinch
+Distortion Gtr 1
+Distortion Gtr 2
+Distortion Gtr 3
+Distortion Gtr 4
+Distortion Gtr 5
+Gtr Feedback 1
+Dist.Rhy Gtr
+Dist.Rhy Gtr Amp
+Gtr Harmonics
+Gtr Harmonics w
+Gtr Feedback 2
+Gtr Feedback 2 w
+@Ac.Bass
+Acoustic Bass
+Acoustic Bass w
+@E.Bass
+Fingered Bass
+FingeredBass Atk
+Finger Slap
+Finger Slap Atk
+Picked Bass
+Picked Bass Atk1
+Picked Bass Atk2
+Fretless Bass
+Fretless Bass w
+Slap Bass 1
+Slap Bass 1 Atk
+Slap Bass 2
+Slap Bass 2 Amp
+@Synth Bass
+Synth Bass 1
+Synth Bass 1 w
+Warm Syn Bass
+Synth Bass 3
+Clav.Bass
+Clav.Bass w
+Hammer Bass
+Hammer Bass Atk
+Juno Sqr Bass
+MKS-50 Bass
+R&B Bass 1
+R&B Bass 1 w
+R&B Bass 1 Atk
+MC202 Bass
+Compu Bass 1
+Compu Bass 1 Atk
+Muffled Bass
+R&B Bass 2
+R&B Bass 2 w
+R&B Bass 2 Atk
+R&B Bass 3
+R&B Bass 3 w
+R&B Bass 4
+MG Bass 1
+MG Bass 1 w
+MG Bass 1 Atk
+MG Bass 2
+MG Bass 2 w
+MG Bass 3
+MG Bass 4
+MG Bass 5
+New Reso Bs 1
+New Reso Bs 1 w
+New Reso Bs 2
+Reso Bass 1
+Rubber Bass
+Reso Bass 2
+Reso Bass 3
+Reso Bass 4
+Acid Bass 1
+Acid Bass 2
+Acid Bass 3
+TB Bass 1
+TB Bass 2
+Flat Bass
+Sub Bass
+Sub Bass Atk
+Garage Bass
+Synth Bass 2
+Synth Bass 5
+Synth Bass 4
+Synth Bass 6
+Rubber Syn Bs
+Attack Pulse
+Seq Bass
+106 Bass 1
+106 Bass 2
+Juno Bass
+Filter Env Bs
+Unison Syn Bs
+Unison Syn Bs w
+Alpha Bass
+Alpha Bass w
+Detune Bs
+Detune Bs w
+Ramp Bass
+Ramp Bass Atk
+Pedal Bass 1
+Pedal Bass 2
+Compu Bass 2
+Sqr Bass w
+Modular Bs 1
+Modular Bs 2
+Synth Bass 7
+Pedal Bass 3
+Monster Bass 1
+Monster Bass 2
+Growl Bass 1
+Growl Bass 2
+@Solo Strings
+Violin
+Slow Violin
+Violin w
+Violin Amp
+Viola
+Viola Amp
+Cello
+Cello Amp
+Contrabass
+Contrabass Amp
+@Ensemble Strings
+Tremolo Str
+Pizzicato Str
+Pizzicato Str w
+Pizz
+Pops Seq 4
+Pops Seq 4 w
+@Plucked/Stroke
+Harp
+Aerial Harp
+@Mallet
+Yang Qin
+Yang Qin w
+@Percussion
+Timpani
+Timpani w
+Timpani Low
+Timpani Atk
+@Ensemble Strings
+Strings
+Orchestra
+60s Strings
+Small Strings
+Hybrid Strings
+Small Str Stacc
+Strings Stacc
+Strings Stacc w
+Strings Amp
+Slow Strings
+Mood Strings
+@Synth Pad/Strings
+Syn Strings 1
+Syn Strings 1 w
+Syn Strings 3
+Syn Strings 3 w
+Syn Strings 2
+Syn Strings 2 w
+@Vox/Choir
+Choir 1
+Choir 2
+Choir 3
+Voice Doos
+Humming
+Synth Voice
+Analog Voice 1
+Analog Voice 2
+Jazz Scat
+Jazz Scat w
+Aerial Choir
+Aerial Choir w
+DJ Soft Vox
+DJ Soft Vox w
+Syn Vox
+Syn Vox w
+VP-330 Choir
+VP-330 Choir w
+FXM Voice
+Cat Voice
+Cat Voice Wah
+@Hit
+Orchestra Hit
+Bass Hit
+Bass Hit w
+6th Hit
+6th Hit w
+Euro Hit
+Euro Hit w
+Cheezy Movie
+Cheezy Movie w
+Tao Hit
+Tao Hit w
+House Hit
+House Hit w
+@Solo Brass
+Trumpet
+Trumpet Echo
+Dark Trumpet
+Dark Trumpet w
+Romantic Tp
+Romantic Tp Echo
+Trombone 1
+Trombone 1 w
+Trombone 2
+Bright Tb
+Bright Tb w
+Tuba
+Tuba Atk
+Mute Trumpet 1
+Mute Trumpet 1 w
+Mute Trumpet 2
+Mute Trumpet 2 w
+@Ensemble Brass
+French Horn 1
+French Horn 1 w
+@Solo Brass
+French Horn 2
+FrenchHorn2 Echo
+@Ensemble Brass
+Brass 1
+Brass 1 w
+Brass 2
+Brass Atk
+Brass Atk w
+@Synth Brass
+Synth Brass 1
+Synth Brass 3
+Synth Brass 3 w
+Analog Brass 1
+Analog Brass 1 w
+Analog Brs 1 w 2
+Jump Brass
+Jump Brass Amp
+JP8 Brass 1
+JP8 Brass 1 w
+Syn Brass
+Syn Brass w
+JP8 Brass 2
+80's Brass 1
+80's Brass 2
+Synth Brass 2
+Synth Brass 4
+Analog Brass 2
+Analog Brass 3
+Analog Brass 3 w
+Reso Brass
+Poly Brass
+Soft Brass
+FM Brass
+Warm Syn Brass
+Dual Saw Brass
+Soft Syn Brass
+Vintage Brass
+Vintage Brass w
+Euro Express
+Mix Brass
+Brite Syn Brass
+JP8 Brass 3
+Synth Brass 5
+80's Brass 3
+80's Brass 4
+@Sax
+Soprano Sax
+Soprano Sax Amp
+Alto Sax
+Alto Sax Amp
+Tenor Sax
+Tenor Sax Amp
+Baritone Sax
+Baritone Sax Atk
+@Wind
+Oboe
+Oboe w
+English Horn
+Bassoon
+Clarinet
+@Flute
+Piccolo
+Flute
+Flute w
+Flute Echo
+@Recorder
+Recorder
+@Flute
+Pan Flute
+Pan Flute w
+Pan Flute Dly
+Bottle Blow
+Bottle Blow w
+Bottle Blow Dly
+Shakuhachi
+Shakuhachi w
+Shakuhachi Amp
+@Recorder
+Whistle
+Whistle Dly
+Ocarina
+Ocarina Echo
+@Synth Lead
+Square Lead 1
+Square Lead 2
+Sine Lead
+Porta Sine Lead
+Pure Lead Dly
+Dist Flt TB 2
+Dist Flt TB 1
+DistFlt TB 1 Dly
+80's Tech Lead
+Sqr Buzz Lead
+Ana Vox Lead
+CS Lead
+Classic GR
+Therasaw
+Bell Lead
+Bell Lead w
+Simple Tri
+Spooky Lead
+Soft Lead
+Sqr Lead 1
+Sqr Lead 2
+Sqr Lead 3
+Saw Lead 1
+Saw Lead 1 w
+Saw Lead 2
+Doctor Solo
+Natural Lead
+Sequenced Saw
+Sequenced Saw w
+Ah Super Saw
+Ah SuperSaw Dst1
+Ah SuperSaw Dst2
+Porta Super Saw
+S-Saw Stac Ld
+S-Saw Stac Ld w
+Tekno Lead 1 Atk
+Tekno Lead 1 Bit
+OSC-Sync Ld 1
+Wave Shape Ld
+Wave Shape Ld w
+Legato Tkno
+Legato Tkno w
+Tekno Lead 2
+Buzz Lead
+Buzz Lead Dist
+Saw Buzz Ld
+Saw Buzz Ld w
+Saw Lead 3
+Saw Lead 4
+Classic Lead
+Ramp Lead
+Saw Lead 5
+Jupiter Lead 1
+JupiterLead1 Atk
+Jupiter Lead 2
+Saw Lead 6
+On Air
+Saw Lead 7
+Saw Lead 8
+Warm Lead
+Saw Lead 9
+Saw Lead 10
+EQ Lead
+Saw Lead 11
+Saw Lead 12
+Waspy Lead
+Octa Square
+Octa Juice
+Fat GR Lead
+Octa Saw
+Juicy Lead
+OSC-Sync Ld 2
+OSC-Sync Ld 3
+Syn.Calliope
+Syn.Calliope w
+Syn.Calliope Dly
+Chiffer Lead
+Chiffer Lead w
+Charang
+Wire Lead
+Wire Lead Cho
+Solo Vox
+Solo Vox w
+Solo Vox Cho
+OB Lead
+5th Saw Lead
+5th Saw Lead Dly
+Housechord
+Ju-D Fifths
+Major 7
+Dance Saws 1
+Bass+Lead
+Bass+Lead w
+Delayed Lead
+Delayed Lead w
+Delayed Lead Cho
+@Synth Bellpad
+Fantasia
+D50 Bell
+D50 Bell w
+Fantasy 1
+D50 Fantasy
+D50 Fantasy w
+Soft Bell
+Dreambell
+Dreambell w
+Dreaming Box
+Dreaming Box w
+Fantasy 2
+Fantasy 2 w
+Stacc Heaven
+Stacc Heaven w
+@Synth Pad/Strings
+Warm Pad
+Warm Pad Dly
+Sine Pad
+JP8 Strings 1
+Soft Pad
+JP8 Strings 2
+JUNO Str
+JUNO Str w
+Oct Strings
+Brite Str
+Voyager
+Voyager w
+JP8 Strings 3
+PWM Str 1
+PWM Str 2
+Fading Str
+Vintage Str
+Vintage Str Amp
+Analog Str
+@Synth PolyKey
+Polysynth
+Polysynth Dly
+Digitaless
+Analog Saws
+Super Saws
+Super Saws Atk
+Dance Saws 2
+S-Saw Pad
+S-Saw Pad w
+DOC Stack
+Trance Saws
+Trance Saws w
+PWM Pad
+@Synth Pad/Strings
+Space Voice
+Space Voice Dly
+Itopia
+Itopia Dly
+JP8 Hollow 1
+JP8 Hollow 2
+Hollow Pad
+Strobe Pad
+Heaven Pad
+Itopia w
+Bowed Glass
+Bowed Glass Dly
+Brite Wine
+Bell Pad
+Wine Pad
+Fine Wine Pad
+Organ Pad
+Brite Wine w
+Metallic Pad
+Metallic Pad Dly
+Chime Pad
+Halo Pad
+Halo Pad w
+Halo Pad Dly
+Sweep Pad 1
+Sweep Pad 1 Dly
+Trns Sweep Pad w
+Trns Sweep Pad
+Giant Sweep
+Sweep Pad 2 w
+Sweep Pad 2
+Reso Pad
+Ice Rain
+Ice Rain Dly
+Healing Pad
+Healing Pad w
+Soundtrack
+Soundtrack Dly
+Random Str
+Fairy's Song
+@Synth Seq/Pop
+Crystal
+Crystal w
+Synth Mallet
+Synth Mallet w
+Synth Mallet Dly
+Sine Mallet
+Seq Saw
+Seq 1
+Seq 1 w
+Seq 2
+Seq 3
+Seq Sqr 1
+Seq Sqr 1 Atk
+Seq Sqr 2
+Seq Tri
+Seq Tri w
+Synth Seq 1
+Synth Seq 2
+Synth Seq 3
+Analog Seq
+Detune Seq
+Uni-G
+Seq 4
+Analog Poly
+Analog Poly Dly
+Saws Key
+Vintage Key
+Analog Key w
+Analog Key
+Bell 1
+Bell 1 Atk
+Bell 2
+Bell 3
+Bell 3 Amp
+MusicBox Key w
+MusicBox Key
+Music Bells
+Music Bells w
+Dreaming Bell
+FingBell Key
+FingBell Key w
+Org Bell
+Pluck Synth
+@Synth PolyKey
+Atmosphere
+Atmosphere Cho
+Analog Dream
+Analog Dream Atk
+Choir Key
+Choir Key Echo
+Brass Key
+Harpsi Key
+Harpsi Key w
+Brightness
+Brightness Cho
+Vox Key
+Air Key 1
+Air Key 2
+Digital Key
+Dreamheaven 1
+Dreamheaven 2
+@Synth FX
+Goblins
+Cosmic Drops
+Echo Drops
+Echo Drops Cho
+Echo Bell
+Echo Bell Cho
+Echo Bell Dly
+Echo Pan
+Echo Pan Cho
+LFO Saw
+Keep Going
+Electrostar
+Scream at me
+Scream at me w
+@Synth Pad/Strings
+Star Theme
+Star Theme Dly
+@Plucked/Stroke
+Sitar 1
+Sitar 1 w
+Sitar 2
+Sitar 2 w
+Banjo
+Banjo w
+Shamisen
+Shamisen w
+Koto
+Koto w
+Taisho Koto
+Taisho Koto w
+Kalimba
+Kalimba w
+@Wind
+Bagpipe
+Bagpipe w
+@Solo Strings
+Fiddle
+Fiddle w
+@Wind
+Shanai
+Shanai w
+@Bell
+Tinkle Bell
+Tinkle Bell w
+Agogo
+Agogo w
+@Percussion
+Steel Drums
+Steel Drums w
+Steel Drums w 2
+Woodblock
+Castanets
+Taiko
+Concert BD
+Concert BD w
+Melodic Tom 1
+Melodic Tom 2
+Synth Drum
+Synth Drum w
+TR-808 Tom
+Elec.Perc.
+Reverse Cym
+Reverse Cym Atk
+@Sound FX
+Gtr Fret Noise
+Gtr Cut Noise
+Bass String Slap
+Breath Noise
+Flute Key Click
+Seashore
+Rain
+Thunder
+Thunder Dly
+Wind
+Stream
+Stream w
+Bubble 1
+Bubble 1 w
+Bubble 2
+FX Scene
+Tuned Winds
+Tuned Winds w
+Sand Noise
+Bird 1
+Dog
+Horse Gallop
+Bird 2
+Telephone 1
+Telephone 2
+Door Creaking
+Door
+Scratch
+Wind Chimes
+FX Close
+Helicopter
+Car Engine
+Car Stop
+Car Pass
+Car Crash
+Siren
+Train
+Jetplane
+Jetplane Dly
+Starship
+Starship Dly
+Burst Noise
+Passing By
+FX Pass 1
+FX Pass 2
+FX Pass 3
+FX Pass 4
+FX Pass 5
+Poly Sweep Nz
+Reso Sweep Dn
+Applause
+Applause w
+Laughing
+Screaming
+Punch
+Heart Beat
+Footsteps
+Gun Shot
+Machine Gun
+Laser Gun
+Explosion
+Explosion Dly
+Explosion Dist
+FX Hit w

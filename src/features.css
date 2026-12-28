@@ -1,0 +1,36 @@
+/* ---- tone editor, set lists, arrange, sheets ---- */
+.editTone{width:100%;font-weight:600} #chooseModal{z-index:13} #sheetModal{z-index:12} #teModal{z-index:11}
+#chooseModal .box{width:min(420px,92vw)!important;height:auto!important;max-height:86vh!important;border-radius:16px!important;padding-top:0!important}
+.box.sheet{width:min(620px,94vw);max-height:80vh} .box.sheet .bb{display:flex;flex-direction:column;min-height:0;flex:1} .sheet .bb > input{width:100%} .sheet .row input[type=text]{flex:1;min-width:0} .sheet .row select{flex:none}
+.bf{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:12px 16px;border-top:1px solid var(--line)} .bf .hint{flex:1} .bf button{padding:10px 16px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px;overflow:auto;min-height:0;margin-top:10px;align-content:start} .slots .hint{grid-column:1/-1}
+.slots button{display:flex;gap:8px;text-align:left;padding:7px 9px;font-size:13px;background:none;border-color:transparent;min-width:0} .slots button b{min-width:26px;text-align:right;font-weight:500;color:var(--dim2);font-variant-numeric:tabular-nums} .slots button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .slots .free span{color:var(--dim2)} .slots button:hover{background:var(--panel2)} .slots button.on{border-color:var(--accent);background:var(--panel2)}
+.tpbar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 0 8px} .tpbar .pbar{flex:1 0 100%;margin:0} .tpbar button{font-size:13px;padding:6px 11px}
+.zen{gap:4px} .zlist{overflow:auto;min-height:120px;flex:1;margin:4px 0} .zrow{display:flex;align-items:center;gap:12px;padding:8px 4px;border-bottom:1px solid var(--line);cursor:pointer} .zrow > span{flex:1;min-width:0} .zrow small{display:block;color:var(--dim)} .zrow input{width:20px;height:20px;flex:none;accent-color:var(--accent)} .zrow.off{opacity:.55} .zrow button{padding:6px 12px;font-size:13px}
+/* program list */
+#btnArr{flex:none;width:38px;padding:4px} #btnArr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.arranging .ptabs,.arranging #pjump{display:none} #arrTop:not(:empty){padding:0 10px 10px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)} #arrTop .sh{font-weight:800;color:var(--accent2)} #arrTop .seg button{padding:8px 4px;font-size:13px}
+#arrFoot:not(:empty){padding:10px 10px max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line)} .arrbtns{display:flex;gap:6px;margin-top:6px} .arrbtns button{flex:1 1 auto;padding:9px 8px;font-size:13px}
+.pitem > span:nth-child(2){overflow:hidden;text-overflow:ellipsis;min-width:0} .pitem .was{margin-left:auto;color:var(--accent2);font-variant-numeric:tabular-nums} .pitem.moved:not(.cur) > span:nth-child(2){color:var(--accent2)} .pitem.cur .was{color:inherit}
+.grip{margin-left:auto;padding:0 7px;color:var(--dim2);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;font-size:17px;line-height:1.1} .was + .grip,.px + .grip{margin-left:0} .pitem.cur .grip,.pitem.cur .px{color:inherit} .pitem.lift{opacity:.45} .pitem.drop{box-shadow:inset 0 0 0 2px var(--accent)}
+.px{margin-left:auto;background:none;border:none;padding:0 6px;color:var(--dim2)} .addn{margin-left:auto;font-weight:700;color:var(--dim)} .addn.on{color:var(--ok)}
+.favline{display:flex;gap:6px;padding:0 10px 8px} .favline select{flex:1;min-width:0} .favline button{font-size:13px;padding:6px 9px;white-space:nowrap} .favstep{padding:2px 10px 10px}
+/* graphs */
+.dg{border-radius:10px} .dg .zbg{fill:var(--pad);stroke:var(--line)} .dg .zc{fill:var(--vc);opacity:.55} .dg .zc.zf{opacity:.2} .dg .zo{fill:var(--text);opacity:.09} .dg .zo.zf{opacity:.05} .dg .kw{fill:var(--dim)} .dg .kb{fill:var(--bg);stroke:var(--dim2);stroke-width:.2} .stepviz{cursor:crosshair}
+.lcard .dg,.te .dg{--vc:var(--lc)}
+/* tone editor */
+.box.te{width:min(860px,96vw);height:min(860px,92vh);max-height:none} .toning #kbd{z-index:12} .demo #teModal{bottom:var(--kbh,0px)} .demo #teModal .box.te{height:min(860px,96%)}
+.te .bh{padding:10px 12px} .tetitle{flex:1;min-width:0} .tetitle small{display:block;color:var(--dim);font-size:11.5px;padding-left:7px} .tename{width:100%;max-width:300px;font-weight:800;font-size:17px;background:none!important;border-color:transparent!important;padding:1px 6px!important} .tename:focus{border-color:var(--accent)!important}
+.te .bh button:disabled{opacity:.3} .te .subtabs{margin:0;padding:8px 0 8px 12px;--sbg:var(--panel)}
+.teparts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px 12px 0} .teparts.dim{opacity:.6}
+.tepart{display:flex;align-items:center;gap:6px;padding:8px 9px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-width:0} .tepart > div{flex:1;min-width:0} .tepart b{display:block;font-size:12px} .tepart span{display:block;font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .tepart.off > div{opacity:.5} .tepart.sel{border-color:var(--lc);background:var(--panel2);box-shadow:inset 0 -3px 0 var(--lc)}
+.tepage{display:flex;flex-direction:column;gap:9px;flex:1;min-height:0} .tepage > *{flex:none} .tepage > .dg{position:sticky;top:-15px;z-index:2} .teload{display:flex;align-items:center;justify-content:center;flex:1}
+.ctl.tectl{grid-template-columns:minmax(0,170px) minmax(0,1fr) 62px} .ctl.tectl.wide{grid-template-columns:minmax(0,170px) minmax(0,1fr)} .tectl select{padding:6px 8px} .tepage details > div{gap:9px} .tepage .mxd{border-bottom:1px solid var(--line);padding-bottom:8px} .wavebtn{text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tepage .fxblock .ctl.fxctl{grid-template-columns:minmax(0,170px) minmax(0,1fr) 74px}
+@media (min-width:821px){ .demo aside{padding-bottom:var(--kbh,0px)} .tepage > .dg{width:100%;max-width:520px;align-self:center} }
+@media (max-width:820px){
+  .box.te,.demo #teModal .box.te{width:100vw;height:100%!important;max-height:100%;border:none} .box.sheet{width:100vw;max-height:100vh;border:none} .te .bh{flex-wrap:nowrap;gap:4px} .te .bh .ghost.ib{padding:6px} .te .subtabs{border-bottom:1px solid var(--line)}
+  .tepart{flex-direction:column;align-items:stretch;gap:5px;padding:7px} .tepart .toggle{align-self:flex-start;width:38px;height:22px;border-radius:11px} .tepart .toggle::after{top:3px;left:3px;width:16px;height:16px} .tepart .toggle.on::after{left:19px}
+  .ctl.tectl{grid-template-columns:minmax(0,122px) minmax(0,1fr) 58px} .ctl.tectl.wide{grid-template-columns:minmax(0,122px) minmax(0,1fr)} .seltop{grid-template-columns:1fr!important} .seltop > span{display:none} .tepage .seg button{padding:9px 2px;font-size:12px}
+  .bf{padding-bottom:max(12px,env(safe-area-inset-bottom),var(--sab,0px))} .slots{grid-template-columns:1fr 1fr} .slots button{padding:10px 8px} .px,.grip{font-size:18px;padding:0 9px}
+}

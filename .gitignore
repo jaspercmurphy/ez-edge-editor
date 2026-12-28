@@ -1,0 +1,6 @@
+src/index.html
+src/phone.html
+.DS_Store
+.build/
+.swiftpm/
+__pycache__/
