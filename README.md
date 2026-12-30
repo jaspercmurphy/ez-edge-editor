@@ -2,7 +2,7 @@
 
 A simpler sound editor for the Roland AX-Edge keytar. It runs in the browser and as an iPhone and iPad app.
 
-- [Use it in the browser](https://jaspercmurphy.github.io/ez-edge-editor/app/) (Chrome or Edge on a computer; the demo works in any browser)
+- [Use it in the browser](https://jaspercmurphy.github.io/ez-edge-editor/app/) (Chrome or Edge on a computer, or Chrome on Android, where it can be installed as an app; the demo works in any browser)
 - [Get the iPhone and iPad app](https://apps.apple.com/app/id6850044964)
 - [Help and privacy](https://jaspercmurphy.github.io/ez-edge-editor/)
 
@@ -26,6 +26,7 @@ This makes `src/index.html` (the editor) and `src/phone.html` (the phone layout 
 - `src/app.html`: the editor
 - `src/features.js`, `src/features.css`: tone editor, user tones, arranging programs, set lists, ZENOLOGY import
 - `src/simple.js`, `src/simple.css`: simple mode
+- `src/web/`: what makes the web version installable (manifest, offline copy, install option)
 - `src/lang/`: the 12 translations; see its README before changing any text
 - `ios/`: the iPhone and iPad app
 

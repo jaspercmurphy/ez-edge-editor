@@ -1044,3 +1044,9 @@
 1049=Oktaver
 1050=Fortsätter spela när du släpper.
 1051=En av programmets Tones spelar också fördröjda toner. Det är av tills du byter program.
+1052=Installera appen
+1053=Öppnas i helskärm från en egen ikon och fungerar utan internet.
+1054=Öppna webbläsarens meny och välj <b>Lägg till på startskärmen</b> eller <b>Installera appen</b>.
+1055=Anslut keytaren till telefonen eller surfplattan med en USB-kabel, slå på den och tryck på <b>Anslut keytar</b>.<br>Du kan behöva en USB-C-adapter. När webbläsaren frågar om MIDI-enheter, välj Tillåt.
+1056=Installerad. Öppna den från ikonen.
+1057=Ingen MIDI-port för AX-Edge hittades. Kontrollera USB-kabeln och att keytaren är på, eller välj portarna i <b>Verktyg › Anslutning</b>.

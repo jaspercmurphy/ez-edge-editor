@@ -1044,3 +1044,9 @@
 1049=Octaves
 1050=Continue de jouer quand vous relâchez.
 1051=Un Tone de ce programme joue aussi des notes en retard. C'est désactivé jusqu'au prochain changement de programme.
+1052=Installer l'app
+1053=S'ouvre en plein écran depuis sa propre icône et fonctionne sans Internet.
+1054=Ouvrez le menu du navigateur et choisissez <b>Ajouter à l'écran d'accueil</b> ou <b>Installer l'application</b>.
+1055=Branchez le keytar à ce téléphone ou cette tablette avec un câble USB, allumez-le, puis touchez <b>Connecter le keytar</b>.<br>Un adaptateur USB-C peut être nécessaire. Quand le navigateur demande l'accès aux appareils MIDI, choisissez Autoriser.
+1056=Installée. Ouvrez-la depuis son icône.
+1057=Aucun port MIDI AX-Edge trouvé. Vérifiez le câble USB et que le keytar est allumé, ou choisissez les ports dans <b>Outils › Connexion</b>.

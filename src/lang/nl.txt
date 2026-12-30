@@ -1044,3 +1044,9 @@
 1049=Octaven
 1050=Speelt door nadat je loslaat.
 1051=Een van de Tones van dit programma speelt noten ook vertraagd. Dat is uit tot je van programma wisselt.
+1052=App installeren
+1053=Opent op volledig scherm via een eigen pictogram en werkt zonder internet.
+1054=Open het browsermenu en kies <b>Toevoegen aan startscherm</b> of <b>App installeren</b>.
+1055=Sluit de keytar met een USB-kabel aan op deze telefoon of tablet, zet hem aan en tik op <b>Verbind keytar</b>.<br>Mogelijk heb je een USB-C-adapter nodig. Kies Toestaan als de browser om MIDI-apparaten vraagt.
+1056=Geïnstalleerd. Open de app via het pictogram.
+1057=Geen AX-Edge-MIDI-poort gevonden. Controleer de USB-kabel en of de keytar aanstaat, of kies de poorten in <b>Extra › Verbinding</b>.

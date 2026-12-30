@@ -1044,3 +1044,9 @@
 1049=Oitavas
 1050=Continua tocando depois que você solta.
 1051=Um dos timbres deste programa também toca notas atrasadas. Isso fica desligado até você trocar de programa.
+1052=Instalar app
+1053=Abre em tela cheia pelo próprio ícone e funciona sem internet.
+1054=Abra o menu do navegador e escolha <b>Adicionar à tela inicial</b> ou <b>Instalar app</b>.
+1055=Conecte o keytar a este celular ou tablet com um cabo USB, ligue-o e toque em <b>Conectar keytar</b>.<br>Talvez você precise de um adaptador USB-C. Quando o navegador pedir para permitir dispositivos MIDI, escolha Permitir.
+1056=Instalado. Abra pelo ícone.
+1057=Nenhuma porta MIDI AX-Edge encontrada. Confira o cabo USB e se o keytar está ligado, ou escolha as portas em <b>Ferramentas › Conexão</b>.

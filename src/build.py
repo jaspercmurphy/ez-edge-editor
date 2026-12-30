@@ -5,7 +5,7 @@
                          -> EditorHTML.swift (iOS app), if a path is given with --swift
                          -> the public web version (GitHub Pages), if a path is given with --web
 """
-import json, re, sys, datetime, os
+import json, re, shutil, sys, datetime, os
 here = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(here, 'app.html')).read()
 tones = open(os.path.join(here, 'tones.txt')).read()
@@ -125,12 +125,16 @@ if '--web' in sys.argv:
     desc = 'Edit your AX-Edge keytar in the browser: pick tones, shape effects and EQ, and save programs over USB MIDI. Nothing to install.'
     store = 'https://apps.apple.com/app/id6850044964'
     swap('<title>Edge Editor</title>', f'<title>EZ Edge Editor for the web</title>\n<meta name="description" content="{desc}">\n'
-         f'<link rel="canonical" href="https://jaspercmurphy.github.io/ez-edge-editor/app/">\n<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,{icon}">')
+         f'<link rel="canonical" href="https://jaspercmurphy.github.io/ez-edge-editor/app/">\n<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,{icon}">\n'
+         '<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#171a21">')
     swap('Connect it to this Mac with a USB cable, then press <b>Connect</b>.<br>Chrome will ask to allow MIDI access: say yes.',
          'Plug the keytar into this computer with a USB cable, turn it on, then press <b>Connect keytar</b>.<br>When the browser asks to allow MIDI devices, choose Allow.')
     swap("setH($('emptyHint'),'This browser has no Web MIDI. Open this file in <b>Google Chrome</b> or Edge.')", 'noMidiHint()')
+    # Android: USB only, so the Mac steps are left out of the "no port" message.
+    no_port = "setH($('emptyHint'),'No AX-Edge MIDI port found. Check the USB cable and that the keytar is on, or pick the ports in <b>Tools › Connection</b>."
+    swap(no_port, "if(ANDROID){ " + no_port + "'); return; } " + no_port)
     swap("(Bluetooth: pair it in <i>Audio MIDI Setup → MIDI Studio → Bluetooth</i> first.)", '(Using Bluetooth? Follow the steps under <b>Connect over Bluetooth on a Mac</b> first.)')
-    swap('.empty{display:flex;', '.bthelp{max-width:460px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 14px;font-size:14px;line-height:1.5} .bthelp summary{cursor:pointer;color:var(--soft);font-weight:600} .bthelp ol{margin:10px 0;padding-left:20px} .bthelp li{margin:5px 0} .bthelp p{margin:8px 0 2px}\n.empty{box-sizing:border-box;padding:16px;display:flex;')
+    swap('.empty{display:flex;', '.bthelp{max-width:460px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 14px;font-size:14px;line-height:1.5} .bthelp summary{cursor:pointer;color:var(--soft);font-weight:600} .bthelp ol{margin:10px 0;padding-left:20px} .bthelp li{margin:5px 0} .bthelp p{margin:8px 0 2px} .installcard{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center} #optInstall .installcard{align-items:flex-start;text-align:left}\n.empty{box-sizing:border-box;padding:16px;display:flex;')
     swap('gap:10px;height:60vh;color:var(--dim)', 'gap:10px;min-height:60vh;color:var(--dim)')
     swap('For Bluetooth, pair it in Audio MIDI', 'For Bluetooth on a Mac, pair it in Audio MIDI')
     swap("Then pair from inside the app, not from your phone's Bluetooth settings.", 'On a Mac, pair it in Audio MIDI Setup › MIDI Studio › Bluetooth. On an iPhone or iPad, pair from inside the EZ Edge Editor app.')
@@ -141,7 +145,7 @@ if '--web' in sys.argv:
          '<li data-h>On the Mac, open <b>Audio MIDI Setup</b> and choose <b>Window › Show MIDI Studio</b>.</li>'
          '<li data-h>Click <b>Configure Bluetooth</b> in the toolbar, then <b>Connect</b> next to the keytar.</li>'
          '<li data-h>Come back to this page in Chrome or Edge and press <b>Connect keytar</b>.</li></ol>'
-         '<p>On Windows, use a USB cable.</p></details>\n'
+         '<p>On Windows, use a USB cable.</p></details>\n      <div id="installBox"></div>\n'
          f'      <div class="hint"><span id="storeHint" data-h>On iPhone or iPad, use the <a href="{store}" style="color:var(--accent)">free app</a>. </span><a href="../" style="color:var(--accent)">Help and privacy</a><br>'
          '<span>An independent editor, not made or endorsed by Roland Corporation.</span></div>')
     swap('async function connect(){', f"""function noMidiHint(){{
@@ -152,6 +156,11 @@ if '--web' in sys.argv:
 }}
 if(!navigator.requestMIDIAccess) setTimeout(noMidiHint,0);
 async function connect(){{""")
-    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    legal = "  box.append(el('p',{class:'hint legal'},'EZ Edge Editor is an independent app."
+    swap(legal, "  if(canInstall()) box.append(el('div',{class:'scard',id:'optInstall'}, installCard()));\n" + legal)
+    swap('async function connect(){', read('web/install.js') + 'async function connect(){')
+    folder = os.path.dirname(os.path.abspath(out)); os.makedirs(folder, exist_ok=True)
     open(out, 'w').write(web.replace('/*LANGDATA*/', LANG))
+    for name in ('manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png'):  # what makes it installable; icons are drawn from icon.svg
+        shutil.copyfile(os.path.join(here, 'web', name), os.path.join(folder, name))
 print('built', len(app), 'bytes;', stamp)

@@ -1044,3 +1044,9 @@
 1049=Oktawy
 1050=Gra dalej po puszczeniu klawiszy.
 1051=Jedna z barw tego programu gra też opóźnione nuty. Jest to wyłączone do zmiany programu.
+1052=Zainstaluj aplikację
+1053=Otwiera się na pełnym ekranie z własnej ikony i działa bez internetu.
+1054=Otwórz menu przeglądarki i wybierz <b>Dodaj do ekranu głównego</b> lub <b>Zainstaluj aplikację</b>.
+1055=Podłącz keytar do tego telefonu lub tabletu kablem USB, włącz go i dotknij <b>Połącz keytar</b>.<br>Może być potrzebna przejściówka USB-C. Gdy przeglądarka zapyta o urządzenia MIDI, wybierz Zezwól.
+1056=Zainstalowano. Otwórz aplikację z jej ikony.
+1057=Nie znaleziono portu MIDI AX-Edge. Sprawdź kabel USB i czy keytar jest włączony albo wybierz porty w <b>Narzędzia › Połączenie</b>.
