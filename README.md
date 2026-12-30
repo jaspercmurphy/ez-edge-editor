@@ -19,7 +19,7 @@ python3 src/build.py
 This makes `src/index.html` (the editor) and `src/phone.html` (the phone layout in a frame, for checking on a computer). Open `src/index.html` in Chrome and press Demo to try it without a keytar.
 
 - iOS app: open `ios/Edge Editor.swiftpm` in Xcode or Swift Playgrounds. After changing the editor, run `python3 src/build.py --swift "ios/Edge Editor.swiftpm/EditorHTML.swift"`.
-- Web version: `python3 src/build.py --web app/index.html`
+- Web version: `python3 src/build.py --web app/index.html`. This also writes the manifest, service worker and icons beside it. If you host it at another address, change `id` in `src/web/manifest.webmanifest`.
 
 ## Where things are
 
