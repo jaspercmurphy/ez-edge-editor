@@ -16,8 +16,8 @@ let package = Package(
             name: "EZ Edge Editor",
             targets: ["AppModule"],
             bundleIdentifier: "com.ezedgeeditor.axedge",
-            displayVersion: "1.1",
-            bundleVersion: "10",
+            displayVersion: "1.2",
+            bundleVersion: "11",
             appIcon: .asset("AppIcon"),
             accentColor: .presetColor(.orange),
             supportedDeviceFamilies: [
