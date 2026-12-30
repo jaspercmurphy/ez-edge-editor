@@ -1020,7 +1020,7 @@
 1022=Ordna program och gör låtlistor
 1023=<dl><dt>Ordna</dt><dd>Med knappen med två pilar ovanför programlistan kan du byta plats på, kopiera eller flytta program. Inget skrivs förrän du trycker på Skriv till keytaren, och du kan ångra efteråt.</dd> <dt>Låtlistor</dt><dd>Öppna Favoriter i programlistan och välj Ny låtlista… i menyn. Lägg till program i den ordning du spelar dem, så stegar pilarna ‹ › genom dem.</dd></dl>
 1024=Öppna programlistan
-1025=EZ Edge Editor är öppen källkod under MIT-licensen. Källkod: github.com/jaspercmurphy/ez-edge-editor
+1025=EZ Edge Editor är öppen källkod under MIT-licensen. Källkod: github.com/jetpackjuggler/ez-edge-editor
 1026=Lägg till toner gjorda i Rolands ZENOLOGY (.svz- eller .bin-filer). Du väljer vilka som ska importeras och kan lyssna på dem först.
 1027=Skapa en fil med funktionen Export for Hardware i ZENOLOGY. Ljud gjorda med en Model Expansion kan inte exporteras.
 1028=Välj en fil…

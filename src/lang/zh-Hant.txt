@@ -1020,7 +1020,7 @@
 1022=排列程式，製作曲目單
 1023=<dl><dt>排列</dt><dd>程式清單上方的雙箭頭按鈕可以交換、複製或移動程式。按「寫入 Keytar」之前不會寫入任何內容，之後也可以復原。</dd> <dt>曲目單</dt><dd>在程式清單中開啟收藏，從選單中選擇「新增曲目單…」。依演奏順序加入程式，然後用 ‹ › 箭頭逐個切換。</dd></dl>
 1024=開啟程式清單
-1025=EZ Edge Editor 是採用 MIT 授權條款的開源軟體。原始碼：github.com/jaspercmurphy/ez-edge-editor
+1025=EZ Edge Editor 是採用 MIT 授權條款的開源軟體。原始碼：github.com/jetpackjuggler/ez-edge-editor
 1026=加入用 Roland ZENOLOGY 製作的音色（.svz 或 .bin 檔案）。你可以選擇要匯入哪些，並先試聽。
 1027=要產生檔案，請使用 ZENOLOGY 的 Export for Hardware 功能。用 Model Expansion 製作的聲音無法匯出。
 1028=選擇檔案…

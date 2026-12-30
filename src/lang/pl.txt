@@ -1020,7 +1020,7 @@
 1022=Układanie programów i setlisty
 1023=<dl><dt>Układanie</dt><dd>Przycisk z dwiema strzałkami nad listą programów pozwala zamieniać, kopiować i przenosić programy. Nic nie zostanie zapisane, dopóki nie naciśniesz Zapisz na keytarze, a potem możesz to cofnąć.</dd> <dt>Setlisty</dt><dd>Na liście programów otwórz Ulubione i wybierz z menu Nowa setlista…. Dodaj programy w kolejności grania, a strzałki ‹ › będą po nich przechodzić.</dd></dl>
 1024=Otwórz listę programów
-1025=EZ Edge Editor to otwarte oprogramowanie na licencji MIT. Kod źródłowy: github.com/jaspercmurphy/ez-edge-editor
+1025=EZ Edge Editor to otwarte oprogramowanie na licencji MIT. Kod źródłowy: github.com/jetpackjuggler/ez-edge-editor
 1026=Dodaj barwy z programu ZENOLOGY firmy Roland (pliki .svz lub .bin). Wybierasz, które zaimportować, i możesz ich najpierw posłuchać.
 1027=Aby utworzyć plik, użyj w ZENOLOGY funkcji Export for Hardware. Brzmień utworzonych z Model Expansion nie da się wyeksportować.
 1028=Wybierz plik…

@@ -1020,7 +1020,7 @@
 1022=Programme anordnen, Setlisten erstellen
 1023=<dl><dt>Anordnen</dt><dd>Mit dem Knopf mit zwei Pfeilen über der Programmliste kannst du Programme tauschen, kopieren oder verschieben. Es wird nichts geschrieben, bis du „Auf Keytar schreiben“ drückst, und danach kannst du es rückgängig machen.</dd> <dt>Setlisten</dt><dd>Öffne in der Programmliste die Favoriten und wähle im Menü „Neue Setliste…“. Füge Programme in Spielreihenfolge hinzu, dann gehen die Pfeile ‹ › sie durch.</dd></dl>
 1024=Programmliste öffnen
-1025=EZ Edge Editor ist Open Source unter der MIT-Lizenz. Quellcode: github.com/jaspercmurphy/ez-edge-editor
+1025=EZ Edge Editor ist Open Source unter der MIT-Lizenz. Quellcode: github.com/jetpackjuggler/ez-edge-editor
 1026=Füge Tones aus Rolands ZENOLOGY hinzu (.svz- oder .bin-Dateien). Du wählst aus, welche importiert werden, und kannst sie vorher anhören.
 1027=Eine Datei erstellst du in ZENOLOGY mit der Funktion „Export for Hardware“. Sounds aus einer Model Expansion lassen sich nicht exportieren.
 1028=Datei auswählen…

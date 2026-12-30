@@ -1020,7 +1020,7 @@
 1022=프로그램 정렬과 세트리스트 만들기
 1023=<dl><dt>정렬</dt><dd>프로그램 목록 위의 화살표 두 개 버튼으로 프로그램을 맞바꾸거나 복사하거나 옮길 수 있습니다. ‘키타에 쓰기’를 누르기 전에는 아무것도 쓰지 않으며, 나중에 취소할 수 있습니다.</dd> <dt>세트리스트</dt><dd>프로그램 목록에서 즐겨찾기를 열고 메뉴에서 ‘새 세트리스트…’를 고르세요. 연주할 순서대로 프로그램을 추가하면 ‹ › 화살표로 차례대로 이동합니다.</dd></dl>
 1024=프로그램 목록 열기
-1025=EZ Edge Editor는 MIT 라이선스로 공개된 오픈 소스입니다. 소스 코드: github.com/jaspercmurphy/ez-edge-editor
+1025=EZ Edge Editor는 MIT 라이선스로 공개된 오픈 소스입니다. 소스 코드: github.com/jetpackjuggler/ez-edge-editor
 1026=Roland ZENOLOGY로 만든 톤을 .svz 또는 .bin 파일로 추가합니다. 가져올 톤을 고르고 먼저 들어 볼 수 있습니다.
 1027=파일은 ZENOLOGY의 Export for Hardware 기능으로 만듭니다. Model Expansion으로 만든 소리는 내보낼 수 없습니다.
 1028=파일 선택…

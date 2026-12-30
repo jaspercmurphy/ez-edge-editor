@@ -1020,7 +1020,7 @@
 1022=Riordina i programmi, crea scalette
 1023=<dl><dt>Riordina</dt><dd>Il pulsante con due frecce sopra l'elenco dei programmi permette di scambiare, copiare o spostare i programmi. Non viene scritto nulla finché non premi Scrivi sulla keytar, e dopo puoi annullare.</dd> <dt>Scalette</dt><dd>Nell'elenco dei programmi, apri Preferiti e scegli Nuova scaletta… dal menu. Aggiungi i programmi nell'ordine in cui li suoni, poi le frecce ‹ › li scorrono.</dd></dl>
 1024=Apri l'elenco dei programmi
-1025=EZ Edge Editor è open source con licenza MIT. Codice sorgente: github.com/jaspercmurphy/ez-edge-editor
+1025=EZ Edge Editor è open source con licenza MIT. Codice sorgente: github.com/jetpackjuggler/ez-edge-editor
 1026=Aggiungi timbri creati con ZENOLOGY di Roland, in file .svz o .bin. Scegli quali importare e puoi ascoltarli prima.
 1027=Per creare un file, usa la funzione Export for Hardware di ZENOLOGY. I suoni creati con una Model Expansion non si possono esportare.
 1028=Scegli un file…

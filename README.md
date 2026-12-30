@@ -2,9 +2,9 @@
 
 A simpler sound editor for the Roland AX-Edge keytar. It runs in the browser and as an iPhone and iPad app.
 
-- [Use it in the browser](https://jaspercmurphy.github.io/ez-edge-editor/app/) (Chrome or Edge on a computer, or Chrome on Android, where it can be installed as an app; the demo works in any browser)
+- [Use it in the browser](https://jetpackjuggler.github.io/ez-edge-editor/app/) (Chrome or Edge on a computer, or Chrome on Android, where it can be installed as an app; the demo works in any browser)
 - [Get the iPhone and iPad app](https://apps.apple.com/app/id6850044964)
-- [Help and privacy](https://jaspercmurphy.github.io/ez-edge-editor/)
+- [Help and privacy](https://jetpackjuggler.github.io/ez-edge-editor/)
 
 The code here can be newer than the released app and web version. Features that are not released yet have only been tested on the built-in simulated keytar, so back up your keytar before you save to it.
 

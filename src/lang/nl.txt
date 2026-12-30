@@ -1020,7 +1020,7 @@
 1022=Programma's ordenen, setlijsten maken
 1023=<dl><dt>Ordenen</dt><dd>Met de knop met twee pijlen boven de programmalijst kun je programma's wisselen, kopiëren of verplaatsen. Er wordt niets geschreven tot je op Schrijf naar keytar drukt, en daarna kun je het ongedaan maken.</dd> <dt>Setlijsten</dt><dd>Open in de programmalijst Favorieten en kies Nieuwe setlijst… in het menu. Voeg programma's toe in de volgorde waarin je ze speelt; de pijlen ‹ › lopen er dan doorheen.</dd></dl>
 1024=Open de programmalijst
-1025=EZ Edge Editor is open source onder de MIT-licentie. Broncode: github.com/jaspercmurphy/ez-edge-editor
+1025=EZ Edge Editor is open source onder de MIT-licentie. Broncode: github.com/jetpackjuggler/ez-edge-editor
 1026=Voeg tones toe die in Rolands ZENOLOGY zijn gemaakt (.svz- of .bin-bestanden). Je kiest welke je importeert en kunt ze eerst beluisteren.
 1027=Maak een bestand met de functie Export for Hardware in ZENOLOGY. Klanken gemaakt met een Model Expansion kunnen niet worden geëxporteerd.
 1028=Kies een bestand…

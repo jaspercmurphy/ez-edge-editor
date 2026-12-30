@@ -112,7 +112,7 @@ if '--swift' in sys.argv:
     assert '"#' not in app, 'app HTML contains "# which would end the Swift raw string'
     s = open(p).read(); a = 'let editorHTML = #"""\n'; i = s.index(a) + len(a); j = s.index('\n"""#', i)
     open(p, 'w').write(s[:i] + app + s[j:])
-# The page at jaspercmurphy.github.io/ez-edge-editor/app/: same editor, wording for any computer, and a pointer to the app where Web MIDI is missing.
+# The page at jetpackjuggler.github.io/ez-edge-editor/app/: same editor, wording for any computer, and a pointer to the app where Web MIDI is missing.
 if '--web' in sys.argv:
     import base64
     out = sys.argv[sys.argv.index('--web') + 1]
@@ -125,7 +125,7 @@ if '--web' in sys.argv:
     desc = 'Edit your AX-Edge keytar in the browser: pick tones, shape effects and EQ, and save programs over USB MIDI. Nothing to install.'
     store = 'https://apps.apple.com/app/id6850044964'
     swap('<title>Edge Editor</title>', f'<title>EZ Edge Editor for the web</title>\n<meta name="description" content="{desc}">\n'
-         f'<link rel="canonical" href="https://jaspercmurphy.github.io/ez-edge-editor/app/">\n<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,{icon}">\n'
+         f'<link rel="canonical" href="https://jetpackjuggler.github.io/ez-edge-editor/app/">\n<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,{icon}">\n'
          '<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#171a21">')
     swap('Connect it to this Mac with a USB cable, then press <b>Connect</b>.<br>Chrome will ask to allow MIDI access: say yes.',
          'Plug the keytar into this computer with a USB cable, turn it on, then press <b>Connect keytar</b>.<br>When the browser asks to allow MIDI devices, choose Allow.')
