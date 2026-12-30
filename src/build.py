@@ -11,8 +11,9 @@ src = open(os.path.join(here, 'app.html')).read()
 tones = open(os.path.join(here, 'tones.txt')).read()
 read = lambda name: open(os.path.join(here, name), encoding='utf-8').read()
 # features.js: tone editor, user tones, arranging, set lists, ZENOLOGY import. tonedata.json: maps used by it (MIT, see the note inside).
-feats = read('features.js').replace('/*TONEDATA*/', read('tonedata.json'))
-plain = src.replace('/*FEATURES*/', feats).replace('/*FEATURECSS*/', read('features.css')).replace('/*TONES*/', tones)
+# simple.js: simple mode.
+feats = read('features.js').replace('/*TONEDATA*/', read('tonedata.json')) + read('simple.js')
+plain = src.replace('/*FEATURES*/', feats).replace('/*FEATURECSS*/', read('features.css') + read('simple.css')).replace('/*TONES*/', tones)
 
 # Languages: lang/keys.txt holds the English text, lang/<code>.txt the translations, one "number=text" per line.
 def table(code):

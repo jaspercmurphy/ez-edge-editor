@@ -25,6 +25,7 @@ This makes `src/index.html` (the editor) and `src/phone.html` (the phone layout 
 
 - `src/app.html`: the editor
 - `src/features.js`, `src/features.css`: tone editor, user tones, arranging programs, set lists, ZENOLOGY import
+- `src/simple.js`, `src/simple.css`: simple mode
 - `src/lang/`: the 12 translations; see its README before changing any text
 - `ios/`: the iPhone and iPad app
 

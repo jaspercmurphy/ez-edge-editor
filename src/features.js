@@ -63,15 +63,31 @@ async function readUserTones(){
   const ok=got.every(Boolean); if(ok){ utNames=got; saveUT(); } utJob=null; drawUT(); if(!ok && !job.cancel) toast('The keytar didn\'t send its user tones'); return ok;
 }
 const needUT=async()=>{ while(utJob) await sleep(60); return UT()? true : readUserTones(); };
-function drawUT(){ if($('toneModal').classList.contains('show')) renderTP(); }
-// The line of buttons above the user tones in the tone browser.
-function userToneBar(){
+function drawUT(){ if($('toneModal').classList.contains('show')) renderTP(); if(toolTab==='tones' && $('toolsModal').classList.contains('show')) renderToneImport(); }
+// The line of buttons above the user tones, in the tone browser and in Tools (which has its own import button).
+function userToneBar(inTools){
   const used=usedTones().length, bar=el('div',{class:'tpbar'});
   if(utJob){ bar.append(el('div',{class:'pbar'},el('div',{style:{width:Math.round(100*utJob.done/utJob.total)+'%'}})), el('span',{class:'hint'},'Reading user tones…')); return bar; }
-  bar.append(el('button',{onclick:importZenology},'Import from ZENOLOGY…'), el('button',{class:'ghost',onclick:readUserTones},'Read again'));
+  if(!inTools) bar.append(el('button',{onclick:()=>importZenology(tpLayer)},'Import from ZENOLOGY…')); bar.append(el('button',{class:'ghost',onclick:readUserTones},'Read again'));
   let u=null; try{ u=JSON.parse(localStorage.toneUndo||'null'); }catch(e){} if(u && u.demo===demo) bar.append(el('button',{class:'ghost',onclick:undoToneSave},'Undo last tone save'));
   if(UT()) bar.append(el('span',{class:'hint'}, used? `${used} of 256 slots used` : 'No user tones yet. Import some, or make one with Edit tone in a layer\'s More menu.'));
   return bar;
+}
+// Tools › Import tones: choose a file, and see what the keytar's user slots hold.
+function renderToneImport(opened){
+  if(opened && connected && !utJob && !UT()) return void readUserTones();  // draws this page as it reads
+  const layer=curLayer<4? curLayer : 0, go=el('button',{class:'primary',onclick:()=>importZenology(layer)},'Choose a file…'), row=el('div',{class:'row'},go);
+  go.disabled=!connected;
+  if(!connected) row.append(el('span',{class:'hint'},'Connect the keytar first'), el('button',{onclick:()=>openTools('conn')},'Open Connection'));
+  if(demo && connected) row.append(el('button',{onclick:async()=>{ if(await needUT()) zenSheet(t_('Example tones'),SIM_IMPORT.map(([name,cat])=>({name,cat:TCATS.indexOf(cat),blocks:simTone(name,cat)})),layer); }},'Try example tones'));
+  const page=[el('div',{class:'scard'}, el('div',{class:'sh'},'Import tones'),
+    el('div',{class:'hint'},'Add tones made in Roland\'s ZENOLOGY, as .svz or .bin files. You pick which ones to import and can listen to them first.'), row,
+    el('div',{class:'hint'},'To make a file, use ZENOLOGY\'s Export for Hardware function. Sounds made with a Model Expansion can\'t be exported.'))];
+  if(connected){ const used=usedTones();
+    page.push(el('div',{class:'scard'}, el('div',{class:'sh'},'User tones'), userToneBar(true),
+      used.length? el('div',{class:'utlist noTr'}, ...used.map(t=>el('div',{},el('b',{},String(t.user+1)),el('span',{},t.name)))) : null,
+      used.length? el('div',{class:'hint'},'To play one, open the tone list on a layer and choose User tones.') : null)); }
+  $('toneBox').replaceChildren(...page);
 }
 // Store a tone in a user slot. What the slot held before is kept so it can be put back.
 async function storeUserTone(n, blocks, keep=true){
@@ -284,7 +300,6 @@ const teDiff=()=>te&&te.orig? [...te.orig].filter(([a,v])=>mem.get(a)!==v) : [];
 async function openToneEditor(i){
   if(!connected||curProg==null||loading) return toast('Connect the keytar first'); if(comparing) stopCompare(); stopSolo();
   const t=te={i,base:TTONE_NAME(i),p:0,tab:'osc',lfo:1,hist:[],redo:[],solo:null}; teM.style.setProperty('--lc',`var(${LAYER_COLORS[i]})`); document.body.classList.add('toning'); teM.classList.add('show'); teDraw();
-  document.documentElement.style.setProperty('--kbh',(demo?$('kbd').offsetHeight:0)+'px');
   if(await teLoad(t)) teDraw(); else if(te===t){ teEnd(); toast('The keytar didn\'t send this tone. Try again.'); }
 }
 async function teLoad(t){
@@ -521,21 +536,28 @@ function zenTone(u,at){
     if(t.b==='part' && d[27]>0) exp=true; blocks[offKey(t.o)]=toHex(d); }
   const name=String.fromCharCode(...u.subarray(at,at+16)).replace(/[^\x20-\x7E]/g,' ').trimEnd(); return {name,cat:fromHex(blocks[offKey(0)])[16],blocks:ok?nameTone(blocks,name):null,exp};
 }
-function importZenology(){ if(!connected) return toast('Connect the keytar first'); const i=el('input',{type:'file'});  // no accept: iPhones hide .svz files when it is set
-  i.onchange=async()=>{ const f=i.files[0]; if(!f) return; let list; try{ list=readZenology(await f.arrayBuffer()); }catch(e){ return toast('That is not a ZENOLOGY tone file (.svz or .bin)'); } if(!list.length) return toast('There are no tones in that file'); if(await needUT()) zenSheet(f.name,list); }; i.click(); }
-function zenSheet(file,list){
-  const layer=tpLayer, pick=new Set(list.length===1&&list[0].blocks?[0]:[]), q=el('input',{type:'text',placeholder:'Search tones…','aria-label':'Search tones…'}), box=el('div',{class:'zlist'}), go=el('button',{class:'primary'}), all=el('button',{}), note=el('div',{class:'hint'}); let snap=null, heard=null, busy=false;
+function importZenology(layer){ if(!connected) return toast('Connect the keytar first'); const i=el('input',{type:'file'});  // no accept: iPhones hide .svz files when it is set
+  i.onchange=async()=>{ const f=i.files[0]; if(!f) return; let list; try{ list=readZenology(await f.arrayBuffer()); }catch(e){ return toast('That is not a ZENOLOGY tone file (.svz or .bin)'); } if(!list.length) return toast('There are no tones in that file'); if(await needUT()) zenSheet(f.name,list,layer); }; i.click(); }
+// The demo keys can be out of sight here, so play a short note for the tone being tried.
+function demoTaste(layer){
+  const now=AC.currentTime+.02, lv=AC.createGain(); lv.gain.value=.9; lv.connect(master);
+  for(const f of [261.63,392]) for(const v of toneVoice(layer,f,100,now,lv)){ v.g.gain.setTargetAtTime(0,now+.9,v.r/3+.02); v.oscs.forEach(o=>o.stop(now+1.2+v.r*2)); }
+}
+function zenSheet(file,list,layer){
+  const pick=new Set(list.length===1&&list[0].blocks?[0]:[]), q=el('input',{type:'text',placeholder:'Search tones…','aria-label':'Search tones…'}), box=el('div',{class:'zlist'}), go=el('button',{class:'primary'}), all=el('button',{}), note=el('div',{class:'hint'}); let snap=null, heard=null, busy=false, gone=false;
   const shown=()=>list.map((t,i)=>[t,i]).filter(([t])=>t.name.toLowerCase().includes(q.value.trim().toLowerCase())), free=freeSlots().length;
   const foot=()=>{ go.disabled=busy||!pick.size||pick.size>free; go.textContent=pick.size>1? `Import ${pick.size} tones` : 'Import 1 tone'; note.textContent=pick.size>free? `Only ${free} user slots are free.` : `${free} user slots are free. Imported tones go into the first ones.`; const v=shown().filter(([t])=>t.blocks); all.textContent=v.length&&v.every(([,i])=>pick.has(i))?'Select none':'Select all'; };
-  const listen=async i=>{ if(busy) return; busy=true; try{ const base=TTONE_NAME(layer); snap=snap||await readBlocks(base,T_BLOCKS); if(!snap) return toast('The keytar didn\'t send this tone. Try again.'); const r=heard===i? snap : list[i].blocks; heard=heard===i?null:i; for(const x of blocksToRuns(r)) sendRaw(dt1Msg(base+x.o,x.d),true); } finally{ busy=false; draw(); } };
+  const listen=async i=>{ if(busy) return; busy=true; if(demo){ audio(); if(AC.state==='suspended') AC.resume(); }  // sound has to start from the tap itself
+    try{ const base=TTONE_NAME(layer); snap=snap||await readBlocks(base,T_BLOCKS); if(!snap) return toast('The keytar didn\'t send this tone. Try again.'); const r=heard===i? snap : list[i].blocks; heard=heard===i?null:i; for(const x of blocksToRuns(r)) sendRaw(dt1Msg(base+x.o,x.d),true); if(demo && heard!=null){ while(outQ.length) await sleep(10); if(!gone) demoTaste(layer); } } finally{ busy=false; draw(); } };
   const draw=()=>{ box.replaceChildren(...shown().map(([t,i])=>{ const c=el('input',{type:'checkbox','aria-label':t.name}); c.checked=pick.has(i); c.disabled=!t.blocks; c.onchange=()=>{ c.checked?pick.add(i):pick.delete(i); foot(); };
       return el('label',{class:'zrow'+(t.blocks?'':' off')},c,el('span',{},el('b',{class:'noTr'},t.name),el('small',{}, !t.blocks? 'Can\'t be used on the AX-Edge' : t.exp? 'Uses an expansion wave, may sound different' : TCATS[t.cat]||'')), t.blocks? el('button',{class:heard===i?'primary':'',onclick:e=>{ e.preventDefault(); listen(i); }},heard===i?'Stop':'Listen') : null); })); foot(); };
   all.onclick=()=>{ const v=shown().filter(([t])=>t.blocks), on=!v.every(([,i])=>pick.has(i)); for(const [,i] of v) on?pick.add(i):pick.delete(i); draw(); }; q.oninput=draw;
   go.onclick=async()=>{ const slots=freeSlots(), todo=[...pick].sort((a,b)=>a-b); busy=true; let bad=0; foot();
+    if(namesBusy){ go.textContent=`Importing… 0/${todo.length}`; while(namesBusy && connected && !gone) await sleep(80); if(gone) return; }  // names still coming in: wait, don't refuse
     const ok=await runJob(todo.length, async job=>{ for(const i of todo){ go.textContent=`Importing… ${job.done+1}/${todo.length}`; if(!await storeUserTone(slots[job.done],list[i].blocks,false)) bad++; job.done++; } return true; }); busy=false; if(!ok) return foot();
     closeSheet(); tpCat='user'; drawUT(); toast(bad? `${bad} tones could not be confirmed. Check them before you play.` : todo.length>1? `${todo.length} tones imported to the user tones` : 'Tone imported to the user tones'); };
   openSheet('Import tones', el('div',{class:'bb zen'}, el('div',{class:'hint'},'From: ',el('span',{class:'noTr'},file)), el('div',{class:'row',style:{margin:'8px 0',flexWrap:'nowrap'}},q,all), box, el('div',{class:'hint'},`Listen plays a tone on layer ${layer+1} for now, without saving it.`)), el('div',{class:'bf'},note,go),
-    ()=>{ if(heard!=null&&snap) for(const x of blocksToRuns(snap)) sendRaw(dt1Msg(TTONE_NAME(layer)+x.o,x.d),true); }); draw();
+    ()=>{ gone=true; if(heard!=null&&snap) for(const x of blocksToRuns(snap)) sendRaw(dt1Msg(TTONE_NAME(layer)+x.o,x.d),true); }); draw();
 }
 
 /* ===================== DEMO: tones of the simulated keytar ===================== */
@@ -547,6 +569,7 @@ function simTone(name,cat){
     for(const k of ['a','f']){ put(k+'T1',T_RAW(k==='a'?sh.a:.004),p); put(k+'T3',T_RAW(sh.d*1.6),p); put(k+'L3',Math.round(1023*(k==='a'?sh.s:.2)),p); put(k+'T4',T_RAW(sh.r),p); } put('l1Rate',560,p); put('aLev',110,p); }
   return b;
 }
+const SIM_IMPORT=[['Solar Lead','Synth Lead'],['Velvet Pad','Synth Pad/Strings'],['Deep Sub','Synth Bass'],['Rainy Keys','E.Piano 1'],['Silver Strings','Synth Pad/Strings'],['Big Brass','Synth Brass']];  // to try the import without a file
 const SIM_USER=[['Neon Lead','Synth Lead'],['Glass Pad','Synth Pad/Strings'],['Rubber Bass','Synth Bass'],['Night Keys','E.Piano 1'],['Wide Strings','Synth Pad/Strings'],['Soft Brass','Synth Brass']], simCache=new Map();
 function simUserByte(a){ const n=(a-userTone(0))>>14>>1, off=a-userTone(n); if(n<0||n>255||off>=A(0,1,0,0)) return undefined; if(!simCache.has(n)){ const u=SIM_USER[n], m=new Map(); for(const r of blocksToRuns(u?simTone(...u):initTone())) r.d.forEach((v,i)=>m.set(r.o+i,v)); simCache.set(n,m); } return simCache.get(n).get(off); }
 const SIM_WAVES=['Saw','Square','Triangle','Sine','Pulse','Soft Saw','Bright Saw','Gr.Piano L','Gr.Piano R','E.Piano','Clav','Organ 1','Organ 2','Strings L','Strings R','Choir Aah L','Choir Aah R','Choir Ooh','Brass','Trumpet','Sax','Flute','Nylon Gtr','Steel Gtr','Dist Gtr','Pick Bass','Slap Bass','Fretless','Bell','Marimba','Vibraphone','Harp','White Noise','Breath','Kick','Snare'];

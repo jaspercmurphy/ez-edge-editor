@@ -58,7 +58,7 @@ header{grid-column:1/3;display:flex;align-items:center;gap:14px;padding:10px 16p
 .logo{font-weight:800;letter-spacing:.5px}
 .logo span{color:var(--accent)}
 .status{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:13px}
-.hkey{width:92px;height:30px;overflow:visible;flex:0 1 auto;min-width:0} @media (max-width:409px){ header button.ghost.ib{padding:6px 4px!important} } @media (max-width:345px){ .hkey{display:none} }
+.hkey{width:92px;height:30px;overflow:visible;flex:0 1 auto;min-width:0} @media (max-width:409px){ header button.ghost.ib{padding:6px 4px!important} } @media (max-width:374px){ .hkey{display:none} }
 .dot{width:9px;height:9px;border-radius:50%;background:var(--bad)}
 .dot.on{background:var(--ok)} .dot.wait{background:var(--warn)}
 .spacer{flex:1}
@@ -213,7 +213,9 @@ body.loading #progView .pane,body.loading .pglobal,body.loading #playView{opacit
 #bnav,#scrim{display:none}
 .demoOnly{display:none!important} body.demo .demoOnly{display:flex!important}
 #kbd{display:none;position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:8px 14px 12px;z-index:5}
-body.demo #kbd{display:block} body.demo main{padding-bottom:190px}
+body.demo #kbd{display:block}
+/* everything ends above the demo keys, so each page scrolls to its last line. --kbh: from the bottom of the window to the top of the keys */
+body.demo .app{height:calc(100vh - var(--kbh,0px));height:calc(100dvh - var(--kbh,0px))}
 .kbbar{display:flex;align-items:center;gap:8px;margin-bottom:8px}.kbbar button{padding:3px 10px;font-size:12px}
 #keys{display:flex;height:120px;position:relative;user-select:none;-webkit-user-select:none;touch-action:none}
 .key.w{flex:1;background:#e9ebf0;border:1px solid #9aa1ad;border-radius:0 0 6px 6px;margin-right:2px;display:flex;align-items:flex-end;justify-content:center;font-size:10px;color:#666;padding-bottom:4px;cursor:pointer}
@@ -235,7 +237,7 @@ html.ios #btnConnect{display:none}
   #bnav button.on{color:var(--accent)}
   body.drawer #scrim{display:block;position:fixed;inset:0;background:#0008;z-index:7}
   main{padding-bottom:calc(var(--navh) + 24px)!important}
-  body.demo #kbd{bottom:var(--navh);padding:6px 10px 8px} body.demo main{padding-bottom:calc(var(--navh) + 150px)!important}
+  body.demo #kbd{bottom:var(--navh);padding:6px 10px 8px} body.demo main{padding-bottom:20px!important}
   .modesw{padding:3px 4px 3px 9px;font-size:12px;gap:6px} .modesw span{font-size:11.5px}
   header button.ghost{font-size:18px;padding:6px 8px}
   .pitem{padding:10px 8px;font-size:15px} .pitem .star{opacity:.25;font-size:16px;padding:0 4px}
@@ -246,6 +248,7 @@ html.ios #btnConnect{display:none}
   .pactions{width:100%;gap:6px;flex-wrap:nowrap}
   .pactions .dirty{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
   #btnSave,#playSave,html.ios #btnBT{display:none!important} header #hSave{padding:8px 16px;font-size:14px;margin-left:4px} body:not(.live) #hSave{display:none!important}
+  @media (max-width:374px){ header #hSave{padding:8px 10px;font-size:13px;margin-left:0} header #btnDrawer{min-width:0;flex:0 1 auto;font-size:13px;padding-left:9px;padding-right:9px} #btnDrawer span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} }
   #btnRevert,#btnAB{padding:7px 10px}
   .pglobal{flex-wrap:wrap;gap:10px 12px;margin-bottom:12px} .pglobal .pvol{order:1} .pglobal .ptempo{order:2} .pglobal .pvoice{order:3;width:100%} .pvol{flex:1;min-width:0} .pvol input{width:auto;flex:1;min-width:0}
   .ptempo{gap:6px!important} .ptempo input{width:66px;padding:6px 8px}
@@ -286,8 +289,8 @@ html.ios #btnConnect{display:none}
   header{padding:8px 10px;gap:6px;padding-top:max(8px,env(safe-area-inset-top))}
   header .status span,header .lbl{display:none} header button{white-space:nowrap} header button{padding:6px 8px;font-size:13px}
   .app{grid-template-columns:1fr}
-  aside{position:fixed;top:0;bottom:0;left:0;width:82vw;max-width:320px;z-index:8;transform:translateX(-100%);transition:transform .2s;padding-top:env(safe-area-inset-top);box-shadow:0 0 40px #000}
-  body.drawer aside{transform:none}
+  aside{position:fixed;top:0;bottom:0;left:0;width:82vw;max-width:320px;z-index:8;transform:translateX(-100%);transition:transform .2s;padding-top:env(safe-area-inset-top)}
+  body.drawer aside{transform:none;box-shadow:0 0 40px #000}
   main{grid-column:1;padding:12px 0 40px}
   .phead,.pglobal,.banner{margin-left:12px;margin-right:12px}
   .pname{width:62vw;font-size:21px}
@@ -298,7 +301,7 @@ html.ios #btnConnect{display:none}
   .tp{grid-template-columns:1fr;grid-template-rows:auto 1fr}
   .cats{flex-direction:row;overflow-x:auto;gap:4px} .cats button{white-space:nowrap;border:1px solid var(--line)!important;border-radius:14px}
   .tlist{grid-template-columns:1fr 1fr}
-  .box{width:100vw;max-height:100vh;height:100vh!important;border-radius:0;padding-top:env(safe-area-inset-top)}
+  .box{width:100vw;max-height:100%;height:100%!important;border-radius:0;padding-top:env(safe-area-inset-top)}
   .box .bh{flex-wrap:wrap}
   #toolsModal{bottom:var(--navh);z-index:6;background:var(--bg)} #toolsModal .box{height:100%!important;max-height:100%!important} #setClose{display:none}
   #toolsModal #toolTabs{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto} #toolsModal #toolTabs button{padding:6px 10px}
@@ -467,6 +470,7 @@ html.ios #btnConnect{display:none}
         <label class="ptempo"><span>Tempo</span> <input type="number" id="ptempo" min="20" max="250" inputmode="numeric"> BPM</label>
         <span class="hint">Tip: click a tone name to browse sounds; changes play live on the keytar.</span>
       </div>
+      <div id="simpleView"></div>
       <div id="progSubs"></div>
       <div class="pane" data-p="layers" id="pane-layers" data-static="1"><div class="lpick" id="lpick"></div><div class="layers" id="layers"></div></div>
       <div class="pane" data-p="fx" id="pane-fx"></div>
@@ -544,6 +548,7 @@ html.ios #btnConnect{display:none}
         <div class="row"><button id="btnTour">Show the tour again</button></div>
       </div>
       <div class="tpane" data-p="backup"><div id="backupBox" class="tstack"></div></div>
+      <div class="tpane" data-p="tones"><div id="toneBox" class="tstack"></div></div>
       <div class="tpane" data-p="options"><div id="optBox" class="tstack"></div></div>
       <div class="tpane" data-p="log">
         <div class="row" id="logBar"></div>
@@ -592,7 +597,7 @@ const CATS = [...new Set(TONES.map(t=>t.cat))];
 const FACTORY_PROGRAMS = ["Dist Sync Lead 1", "Buzz Saw Lead 1", "Dist Stack Lead", "AX Sync Lead", "Unison Lead", "OSC Sync Lead 1", "Dist Sync Lead 2", "Saw Cross Lead", "Buzz Nation Lead", "Fat Mod Lead", "Super Saw Lead", "Buzz Saw Lead 2", "Tutu Lead", "Sync Mod Lead", "OSC Sync Lead 2", "OSC Sync Lead 3", "Royal Push Lead", "Vintager", "Hoover Lead", "Lonely Boy Lead", "Metal Sync Lead", "Hot Coffee", "Digi Leader", "Digi Rip Lead", "Oct Stack Lead", "Solid Saw Lead", "Oct Searing Gtr", "Digi Dist Gtr", "Dist Fingerz", "Dist TB Lead", "Cross Mod Lead", "Vowel /Mod", "Jupiter Signs Ld", "JP Fantasy Lead", "Sqr Edge Lead", "AX Jupiter Lead", "Brite Sqr Lead", "Follow Me", "Edye Boost", "AX Spooky Lead", "Tri Lead 1", "HPF Mod Lead", "AX Delayed Lead", "AX Classic Lead", "Phase Lead", "AX Saw Lead", "Bright Pls Lead", "Simple Sqr Lead", "AX 5th Saw Lead", "Sqr Stack Lead", "AX Warm Lead", "Windy Lead", "Sine Atk Lead", "AX Waspy Lead", "AX Juicy Lead", "Reso Saw Lead", "On Air", "Theramax", "Pulse Lead", "AX Square Lead", "Tri Stack Lead", "Tri Lead 2", "Whistle Lead", "Sine Lead", "Unison Atk Bs 1", "MG Deep Bass", "AX MG Bass 1", "Reso Sqr Bass", "Noise Sync Bass", "Rubber Bass 1", "Feel Good Bass", "Deep Bass", "Deep Pockets Bs", "Mod Thumpin Bass", "7th Grid Bass", "Unison Bass", "Unison Atk Bs 2", "Unison Atk Bs 3", "AX Modular Bass", "Fat Analog Bass", "Rubber Bass 2", "Acdg Bass", "Sqr Sweep Bass", "AX Alpha Bass", "Fat MG Bass", "AX MG Bass 2", "Saw Boost Bass", "Sine Bass", "Detune Tri Bass", "Triangle Bass", "TB Dist Bass", "A-i-e-i Bass", "Acoustic Bass", "Finger E.Bass", "Pick Bass", "AX Slap Bass", "E-Scape Pad", "Str of Breath Pd", "Clouds Pad", "Angels Voice Pad", "Harmonious Pad", "Haze Rays Pad", "Sunset Pad", "Scape Pad", "Mr Subtle Pad", "PW Paradise Pd", "Nu Epic Pad", "Soft Saw Pad", "AX JP Strings", "OB Strings", "106 Strings", "JUNO P13 Strings", "Phaser Pad", "Phaser PWM Pad", "Cosmic Rays", "PWM Sweep Pad", "PWM Soft Pad 1", "PWM Soft Pad 2", "AX Heaven Pad", "Bend Pad", "Tuned Noise Pad", "AX Strings", "AX Mood Strings", "AX 60s Strings", "AX Small Strings", "AX Strings Stacc", "Pizzicato Str", "D-50 Pizz", "Polyopolis Synth", "Trance Synth", "El Softy", "Echo Mod", "S-Saw Stack Syn", "FM Sparkles", "Saw Pluck Syn", "Metals in Red", "Snowflakes Bell", "S-Saw Pluck Syn", "Poly Santur", "Sqr Poly Riff", "Poly Organo", "H2O Pno Pipe", "Harpsi Rnd", "Super Saw", "AX Digitaless", "AX Analog Dream", "Poly Synth 1", "Poly Synth 2", "Saw Mod Synth", "Juno SAW", "Round Sqr", "Syn Vox Key", "AX Saws Key", "AX Vintage Key", "D-50 Fantasia", "AX Dreaming Box", "AX Fantasia", "AX Stacc Heaven", "AX Org Bell", "X-Mod Bell", "Poly Brass 1", "Workman's Brs", "JUNO Freeze Brs", "80s Brass 1", "JUNO Echo Brs", "Soft Brass", "Horn Paradise", "Filter Brass", "106 Biggie Brass", "80s Brass 2", "Synth Brass", "Poly Brass 2", "AX JP Brass", "Filter Env Brass", "Bright Syn Brass", "Apolis Brass", "AX Warm Syn Brs", "JUNO P18 Brass", "AX FM Brass", "Brass Gang", "Brass Section", "AX Brass Atk", "Trumpeter", "AX Romantic Tp", "AX Mute Trumpet", "AX Trombone", "Saxes & Tps", "Gil's Saxes", "Soprano Sax", "AX Alto Sax", "Breathy Sax", "AX Tenor Sax", "Bright Piano", "Imaginary Piano", "Lord Organ", "JUNO P14 Organ", "Grand Pipes", "Dyno EP", "Rubber Roads", "Wurly EP", "Wurlie Smooth", "JD-800 Piano", "Dance Piano", "AX Honky-tonk", "The Go-to Pno", "Blend Piano", "E-Grand", "Stage EP", "AX Vintage EP", "AX Tremolo EP", "EP Phaser", "FM E.Piano", "EP Playground", "EP Hipster", "Key Sweeper", "Organ Fantasy", "Rotary Organ 1", "Perc.Org Rotary", "VK Organ", "Rotary Organ 2", "AX Clav", "Twah Clav", "AX Harpsichord", "AX Musette", "Guitar Shine", "World Flutes", "Aerial Harp", "Flute Buzzer", "AX Vibraphone", "AX Violin", "AX Koto", "AX Shamisen", "Pan Pipes", "AX Recorder", "AX Shakuhachi", "AX Harmonica", "AX Nylon Gtr", "Strat E.Gtr", "Funk E.Gtr", "Pick E.Gtr", "Wah E.Gtr /Mod", "Jazz E.Gtr", "Steel-str.Gtr", "12-str.Guitar", "AX Sitar", "AX Harp", "Santur Stack", "AX Marimba", "AX Xylophone", "AX Kalimba", "AX Steel Drums", "AX Tubular Bells", "AX Viola", "AX Cello", "AX Contrabass", "Harmonica / Bs", "Poly Slicer", "Arpeg Shorty 1", "1-Note Jam 1", "Saw Stack", "5th Stack", "Ring Mod 1", "Step Beat", "AX Orchestra Hit", "Arpeg Shorty 2", "Arpeg Shorty 3", "Arpeg Shorty 4", "1-Note Jam 2", "1-Note Jam 3", "2-Note Jam", "PW Echo", "MG Thumper", "Synth Atk Pluck", "Sync Stacc", "Step Slicer P1", "Step Slicer P2", "Step Slicer P3", "Step Slicer P4", "Hearts Pulse", "HPF Down", "Riser", "Nz Sweep Up", "Nz Sweep Down", "Ring Mod 2", "AX Bass Hit", "AX 6th Hit", "AX Tao Hit", "Min7 Hit", "Vox Tundra", "AX Aerial Choir", "Voice Krystal", "U-Ahs /Mod", "Humana Katana", "Vox Pad 1", "Vox Pad 2", "Oh-Aah /Mod", "AX Choir 1", "AX Choir 2", "AX Jazz Scat", "Jazz Dooos", "Bop Voice", "Pop Voice", "Synth Vox 1", "Org Vox", "Synth Vox 2", "AX Synth Voice", "VP-330 Choir", "U-A /Mod", "Oohs Chord", "Vox Noise", "Freezer Burn", "A E I O /Mod", "Analog Voice 1", "Analog Voice 2", "Voc.Ensemble", "Voc.Robot", "Voc.VP-330", "Voc.5th Stack", "Voc.Saw-Sqr /Mod", "Voc.Noise"];
 const progLabel = n0 => String(Math.floor(n0/32)*100 + n0%32 + 1).padStart(3,'0');
 const NOTE = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
-const OPT_DEF = {theme:'dark', calm:false, awake:false, start:'program', unsaved:'ask', midC:4, vibrate:true, step:'all', lang:'auto'};
+const OPT_DEF = {simple:false, theme:'dark', calm:false, awake:false, start:'program', unsaved:'ask', midC:4, vibrate:true, step:'all', lang:'auto'};
 let opts; /* app options */ try{ opts={...OPT_DEF, ...JSON.parse(localStorage.opts||'{}')}; }catch(e){ opts={...OPT_DEF}; }
 const noteName = n => NOTE[n%12] + (Math.floor(n/12)-5+opts.midC);
 const LAYER_COLORS = ['--l1','--l2','--l3','--l4','--l5'];
@@ -742,8 +747,10 @@ async function pump(){ if(outBusy) return; outBusy=true; while(outQ.length){ try
 
 // Slider drags: coalesce writes per address.
 const pendingWrites=new Map(); let flushT=null;
-function write(addr, bytes){ recordWrite(addr, bytes); bytes.forEach((b,i)=>{ mem.set(addr+i,b); }); vizTouch(addr); pendingWrites.set(addr, bytes); if(!flushT) flushT=setTimeout(flushWrites,25); }
-function flushWrites(){ flushT=null; for(const [a,b] of pendingWrites) sendRaw(dt1Msg(a,b)); pendingWrites.clear(); }
+function write(addr, bytes){ recordWrite(addr, bytes); bytes.forEach((b,i)=>{ mem.set(addr+i,b); }); vizTouch(addr); if((pendingWrites.get(addr)||[]).length>bytes.length) flushWrites(); pendingWrites.delete(addr); pendingWrites.set(addr, bytes); if(!flushT) flushT=setTimeout(flushSoon,25); }
+// While earlier messages are still waiting to go out, a drag keeps only its newest values, so the keytar never lags behind the finger.
+function flushSoon(){ if(outQ.length>2) flushT=setTimeout(flushSoon,12); else flushWrites(); }
+function flushWrites(){ clearTimeout(flushT); flushT=null; for(const [a,b] of pendingWrites) sendRaw(dt1Msg(a,b)); pendingWrites.clear(); }
 
 // Requests resolve when the matching DT1 arrives. request() runs one at a time; readMany() keeps a few in flight.
 let reqChain=Promise.resolve(); const waiters=[];
@@ -880,11 +887,11 @@ async function checkSetup(){
 let userBusy=0, selSeq=0, loading=false;
 // Show the new program right away; its settings stay dimmed and locked until they have been read.
 // Release Hold, then All Sounds Off, on every channel.
-function stopNotes(){ if(!connected) return toast('Connect the keytar first'); for(let c=0;c<16;c++){ sendRaw([0xB0|c,64,0]); sendRaw([0xB0|c,120,0]); } if(demo) for(const n of [...voices.keys()]) noteOff(n); toast('All notes stopped'); }
+function stopNotes(){ if(!connected) return toast('Connect the keytar first'); for(let c=0;c<16;c++){ sendRaw([0xB0|c,64,0]); sendRaw([0xB0|c,120,0]); } if(demo){ arpStop(); for(const n of [...voices.keys()]) voiceOff(n); } toast('All notes stopped'); }
 function setLoading(on){
   if(on) teProgramGone();
   loading=on; document.body.classList.toggle('loading',on);
-  for(const e of document.querySelectorAll('#progView .pactions, #pname, .pglobal, #progView .pane, #playView')) e.inert=on;
+  for(const e of document.querySelectorAll('#progView .pactions, #pname, #simpleView, .pglobal, #progView .pane, #playView')) e.inert=on;
   if(!on) return;
   dirty.clear(); dropProgHist(); renderHead(); markCur(); updateDirty();
   const pn=document.querySelector('.playname'); if(pn) pn.textContent=`${progLabel(curProg)}  ${progNames[curProg]||''}`;
@@ -893,6 +900,7 @@ async function loadProgram(seq=++selSeq){
   userBusy++; try{ if(!loading) setLoading(true); await _loadProgram(()=>seq!==selSeq); }
   finally{ userBusy--; if(seq===selSeq && loading) setLoading(false); }
 }
+let loadOk=false;  // did the last program arrive complete
 async function _loadProgram(stale){
   const list=[[COMMON,0x37]];
   for(let i=0;i<5;i++) list.push([PTONE(i),0x37],[ZONE(i),0x22],[TTONE_NAME(i),12],[PEQ(i),9]);
@@ -901,7 +909,7 @@ async function _loadProgram(stale){
   list.push([PIFX,MFX_SIZE],[PARP,9],[PMFX5,MFX_SIZE]);
   // system chorus/reverb switches and button functions: a program set to System plays these
   list.push([SYS_CHO,3],[SYS_REV,3],[SYS_CTRL+5,7]);
-  const ok=await readMany(list, stale); if(stale()) return;
+  const ok=await readMany(list, stale); if(stale()) return; loadOk=!!ok;
   if(!ok) toast('The keytar didn\'t answer. Check the connection, then pick the program again.');
   else { const nm=nameAt(COMMON); if(nm!=null && curProg!=null && progNames[curProg]!==nm){ progNames[curProg]=nm; saveNames(); renderList(); } }
   for(let i=0;i<5;i++) if(get(PTONE(i),'bankMSB')===87){ const l=get(PTONE(i),'bankLSB'); if(l>=68&&l<=74) useBank(68); if(l>=85&&l<=91) useBank(85); }
@@ -1059,6 +1067,7 @@ function render(){
   }
   renderLayerPick();
   renderPanes();
+  renderSimple();
 }
 let curLayer = +localStorage.curLayer || 0;
 function pickLayer(i){ curLayer=(i+5)%5; localStorage.curLayer=curLayer; if(curLayer<4){ fxLayer=curLayer; localStorage.fxLayer=curLayer; }
@@ -1071,7 +1080,8 @@ function copyRow(i){
   const b=el('button',{onclick:()=>copyLayer(i,+s.value),title:'Copies tone, sound edits, key range, EQ and effect onto the other layer. Undo with ⌘Z.'},'Copy');
   return el('div',{class:'ctl copyrow'}, el('span',{},'Copy layer to'), s, b);
 }
-function updateDirty(){ const n=dirty.size; $('dirty').textContent = comparing? 'Hearing the saved version' : n? '● Unsaved changes' : ''; $('btnSave').disabled=$('hSave').disabled=!n; if($('playSave')) $('playSave').style.display=n?'':'none'; updateUndo(); }
+function updateDirty(){ if(opts.simple && !loading) for(const a of dirty) if(orig.has(a) && orig.get(a)===mem.get(a)) dirty.delete(a);  // a slider put back where it was
+  const n=dirty.size; $('dirty').textContent = comparing? 'Hearing the saved version' : n? '● Unsaved changes' : ''; $('btnSave').disabled=$('hSave').disabled=!n; for(const b of document.querySelectorAll('.simreset')) b.disabled=!n; if($('playSave')) $('playSave').style.display=n?'':'none'; updateUndo(); }
 
 // The AX-Edge keeps its programs in 10 banks of 32, one bank per category.
 const PROG_CATS=['Edge Lead','Lead','Bass','Pad','Poly','Brass','Keys','Other','FX','Vocoder / Voice'];
@@ -1173,6 +1183,8 @@ function makeSim(){
   // Seed 320 programs: walk through the categories so the list feels real.
   const byCat=CATS.map(c=>TONES.filter(t=>t.cat===c));
   const pads=TONES.filter(t=>t.cat==='Synth Pad/Strings');
+  const seedFx=(b,type,on)=>{ M.set(b,type); M.set(b+1,on); M.set(b+2,0); M.set(b+3,0); for(let k=4;k<0x0C;k++) M.set(b+k,k%2?64:0); for(let k=0x0C;k<0x10;k++) M.set(b+k,0);
+      const ps=MFX_TYPES[type][1]; for(let j=0;j<32;j++){ const sp=ps[j]; let v=0; if(sp){ const inf=specInfo(sp[1]); v = sp[0]==='Level'?127 : inf.opts?0 : inf.def; } v+=32768; [(v>>12)&15,(v>>8)&15,(v>>4)&15,v&15].forEach((x,q)=>M.set(b+0x10+j*4+q,x)); } };
   for(let n=0;n<320;n++){
     const base=userProg(n); const list=byCat[n%byCat.length]; const t=list[Math.floor(n/byCat.length)%list.length];
     const layered = n%5===2;
@@ -1192,33 +1204,33 @@ function makeSim(){
     [65,64,112,100,101,98,99, 0,1,0,1,1,1,1, 1, 1,1, 97,96,1, 74,1, 11,0,1, 1,2,3,4, 0,0,0,0,0].forEach((b,k)=>M.set(base+0x15+k,b));
     for(let i=0;i<5;i++){ [64,64,64,64,6,17,26,1,0].forEach((b,k)=>M.set(base+Aq(0,0,0x20+i,0)+k,b));
       const z=base+Aq(0,0,0x40+i,0); for(let k=0x10;k<=0x17;k++) M.set(z+k,1); }
-    const seedFx=(b,type,on)=>{ M.set(b,type); M.set(b+1,on); M.set(b+2,0); M.set(b+3,0); for(let k=4;k<0x0C;k++) M.set(b+k,k%2?64:0); for(let k=0x0C;k<0x10;k++) M.set(b+k,0);
-      const ps=MFX_TYPES[type][1]; for(let j=0;j<32;j++){ const sp=ps[j]; let v=0; if(sp){ const inf=specInfo(sp[1]); v = sp[0]==='Level'?127 : inf.opts?0 : inf.def; } v+=32768; [(v>>12)&15,(v>>8)&15,(v>>4)&15,v&15].forEach((x,q)=>M.set(b+0x10+j*4+q,x)); } };
     seedFx(base+Aq(0,0,0x38,0),0,1);
     for(let k=0;k<4;k++) seedFx(base+Aq(0,0,0x30+2*k,0), k===0? [0,37,23,11,29][n%5] : 0, 1);
     seedFx(base+Aq(0,0,0x50,0), 0, 1);
     [0,0,0,80,0,64,0,0,3].forEach((b,k)=>M.set(base+Aq(0,0,0x54,0)+k,b));
-    if(n%5) M.set(base+Aq(0,0,0x10,0)+0x1D,0);  // layer 1 uses a custom MFX on most demo programs
+    if(n%5 && n!==3) M.set(base+Aq(0,0,0x10,0)+0x1D,0);  // layer 1 uses a custom MFX on most demo programs
   }
   // System block defaults
   const putBytes=(a,arr)=>arr.forEach((b,i)=>M.set(a+i,b));
   const fx4=(a,n,vals)=>{ for(let k=0;k<n;k++){ const v=(vals[k]??0)+32768; putBytes(a+k*4,[(v>>12)&15,(v>>8)&15,(v>>4)&15,v&15]); } };
   putBytes(Aq(0,0,0,0),[0,4,0,0,64,0,0,0,0,0,1,2,3,4,7,8,1,1,1,0,40,64]);
   putBytes(Aq(0,0,1,0),[1,1,0,1,64,65,64,112,100,101,98,99,0,1,0,1,1,1,1,1,97,96,74,11,0]);
-  putBytes(Aq(0,0,2,0),[1,3,80,0]); fx4(Aq(0,0,2,4),20,[1,400,10,30,17]);
-  putBytes(Aq(0,0,3,0),[1,0,64]); fx4(Aq(0,0,3,3),20,[3,20,30,64,64,50,60,64,64]);
+  putBytes(Aq(0,0,2,0),[1,4,80,0]); fx4(Aq(0,0,2,4),20,[1,400,10,30,17]);
+  putBytes(Aq(0,0,3,0),[1,1,64]); fx4(Aq(0,0,3,3),20,[3,20,30,64,64,50,60,64,64]);
   putBytes(Aq(0,0,4,0),[64,64,64,64,64,64,4,14,17,22,26,1,1,1,0]);
   putBytes(Aq(0,0,5,0),[0,10,20,40,3,6,64,10,20,40,3,6,64,10,20,40,3,6,64,12,22]);
   for(let n=0;n<320;n++){ const b=userProg(n); M.set(b+0x13,1); M.set(b+0x14,1);
-    putBytes(b+Aq(0,0,0x52,0),[1,0,60,0]); fx4(b+Aq(0,0,0x52,4),20,[40,60,10]);
-    putBytes(b+Aq(0,0,0x53,0),[1,2,50]); fx4(b+Aq(0,0,0x53,3),20,[10,25]); }
+    putBytes(b+Aq(0,0,0x52,0),[1,1,60,0]); fx4(b+Aq(0,0,0x52,4),20,[40,60,10]);
+    putBytes(b+Aq(0,0,0x53,0),[1,3,50]); fx4(b+Aq(0,0,0x53,3),20,[10,25]);
+    if(n===1){ M.set(b+0x14,0); M.set(b+Aq(0,0,0x53,1),0); } }  // program 002: its own reverb, on but with the type Off
   // Re-apply saves from earlier demo sessions
   try{ for(const [a,v] of Object.entries(JSON.parse(localStorage.simDiff||'{}'))) M.set(+a,v); }catch(e){}
   const diff=JSON.parse(localStorage.simDiff||'{}');
   const setTempToneName=i=>{ const tbs=TEMP+Aq(0,0,0x10+i,0), t=TONE_BY_BANK.get(`${M.get(tbs)}.${M.get(tbs+1)}.${M.get(tbs+2)}`), to=TTONE_NAME(i), ut=M.get(tbs)===87&&M.get(tbs+1)<2? userTone(M.get(tbs+1)*128+M.get(tbs+2)) : null; simEdited[i]=ut!=null;
     if(ut!=null) for(const [o,n] of T_BLOCKS) for(let k=0;k<n;k++) M.set(to+o+k, M.get(ut+o+k)??simUserByte(ut+o+k)??0); else for(const r of blocksToRuns(simTone(t?t.name:'Unknown',t?t.cat:''))) r.d.forEach((v,k)=>M.set(to+r.o+k,v)); };
   const loadTemp=n=>{ const base=userProg(n); for(let off=0; off<Aq(0,0,0x60,0); off++){ if(M.has(base+off)) M.set(TEMP+off,M.get(base+off)); }
-    M.set(SETUP,84); M.set(SETUP+1,Math.floor(n/128)); M.set(SETUP+2,n%128); for(let i=0;i<5;i++) setTempToneName(i); };
+    M.set(SETUP,84); M.set(SETUP+1,Math.floor(n/128)); M.set(SETUP+2,n%128); for(let i=0;i<5;i++) setTempToneName(i);
+    if(n===3){ const t=TTONE_NAME(0); seedFx(t+tOff('mfx'),51,1); M.set(t+tOff('part',0)+20,60); } };  // a delay in the tone's own effect, and a send of its own to the shared unit
   loadTemp(0);
   const input={id:'sim-in',name:'Simulated AX-Edge',state:'connected',onmidimessage:null};
   let saveT=null; const keepDiff=()=>{ clearTimeout(saveT); saveT=setTimeout(()=>{ try{ localStorage.simDiff=JSON.stringify(diff); }catch(e){ log('The demo could not keep this save: '+e.message); } },150); };
@@ -1245,22 +1257,25 @@ function makeSim(){
 }
 async function connectDemo(){
   demo=true; const s=makeSim(); inPort=s.input; outPort=s.output; inPort.onmidimessage=e=>{ onMidi(e); };
-  document.body.classList.add('demo'); document.documentElement.style.setProperty('--kbh',$('kbd').offsetHeight+'px');
+  document.body.classList.add('demo'); fitKeys();
   await handshake();
   status('DEMO · simulated keytar','on');
 }
+function fitKeys(){ const k=$('kbd'); document.documentElement.style.setProperty('--kbh',(k.offsetHeight? Math.ceil(innerHeight-k.getBoundingClientRect().top) : 0)+'px'); }
+new ResizeObserver(fitKeys).observe($('kbd')); addEventListener('resize',fitKeys);
 function resetDemo(){ if(ask_('Reset the simulated keytar to its factory programs?')){ localStorage.removeItem('simDiff'); localStorage.removeItem('userTonesDemo'); localStorage.removeItem('progNames'); location.reload(); } }
 
 /* ===================== DEMO SOUND (rough preview, not the real AX-Edge sound) ===================== */
-let AC=null, master=null, revSend=null;
+let AC=null, master=null, revSend=null, choSend=null, dlySend=null;
 function audio(){
   if(AC) return AC;
   AC=new (window.AudioContext||window.webkitAudioContext)();
   const comp=AC.createDynamicsCompressor(); comp.connect(AC.destination);
   master=AC.createGain(); master.gain.value=0.8; master.connect(comp);
-  const conv=AC.createConvolver(); const len=AC.sampleRate*2.2, buf=AC.createBuffer(2,len,AC.sampleRate);
-  for(let c=0;c<2;c++){ const d=buf.getChannelData(c); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3); }
-  conv.buffer=buf; revSend=AC.createGain(); revSend.gain.value=0.6; revSend.connect(conv); conv.connect(master);
+  revSend=AC.createGain(); revSend.gain.value=0.6; revTail(2.2);
+  // chorus: a copy with a wavering delay. delay: echoes in time with the program
+  choSend=AC.createGain(); for(const [t,hz] of [[.012,.7],[.019,.9]]){ const d=AC.createDelay(.1), l=AC.createOscillator(), a=AC.createGain(); d.delayTime.value=t; l.frequency.value=hz; a.gain.value=.004; l.connect(a); a.connect(d.delayTime); l.start(); choSend.connect(d); d.connect(master); }
+  dlySend=AC.createDelay(4); const fb=AC.createGain(); fb.gain.value=.42; dlySend.connect(fb); fb.connect(dlySend); dlySend.connect(master);
   return AC;
 }
 function voiceShape(cat){
@@ -1273,18 +1288,54 @@ function voiceShape(cat){
   if(/Guitar/.test(c)) return {wave:'sawtooth',cut:2500,env:2500,a:.003,d:.7,s:.25,r:.2};
   return {wave:'sawtooth',cut:3200,env:2500,a:.005,d:.3,s:.8,r:.15};
 }
-const voices=new Map();
+const voices=new Map(), lastHz=[];
+// The preview's reverb, this many seconds long.
+let revConv=null, revSecs=0;
+function revTail(secs){
+  if(Math.abs(secs-revSecs)<.3) return; revSecs=secs; const len=Math.round(AC.sampleRate*secs), buf=AC.createBuffer(2,len,AC.sampleRate);
+  for(let c=0;c<2;c++){ const d=buf.getChannelData(c); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3); }
+  const old=revConv; revConv=AC.createConvolver(); revConv.buffer=buf; revSend.connect(revConv); revConv.connect(master); if(old) revSend.disconnect(old);
+}
+// Reverb, chorus and delay for one layer of the preview, as strong as the program sets them.
+function fxSends(node,i){
+  const tb=PTONE(i), to=(bus,x)=>{ if(x>0){ const g=AC.createGain(); g.gain.value=x; node.connect(g); g.connect(bus); } };
+  const rev=get(COMMON,'pRevSrc')===1?SYS_REV:PRG_REV, cho=get(COMMON,'pChoSrc')===1?SYS_CHO:PRG_CHO; dlySend.delayTime.value=Math.min(3.9,60/(get(COMMON,'pTempo')||120)*.75);
+  const cb=choKind(get(cho,'choType'))==='delay'? dlySend : choSend, rOn=get(rev,'revSw') && get(rev,'revType')>0, cOn=get(cho,'choSw') && get(cho,'choType')>0;
+  const tail=EZ_TAIL[get(rev,'revType')]; if(rOn) revTail(tail? 1.2+6*Math.min(1,Math.max(0,ezNib(a=>mem.get(a),rev+3+4*(tail[0]-1))-32768)/tail[1]) : 2.2);
+  if(get(tb,'outAssign') && get(PIFX,'mfxSw')){ if(rOn) to(revSend,get(PIFX,'mfxRev')/127*Math.min(1,get(rev,'revLevel')/64)); if(cOn) to(cb,get(PIFX,'mfxCho')/127*Math.min(1,get(cho,'choLevel')/80)); }
+  if(rOn) to(revSend,get(tb,'reverb')/127*Math.min(1,get(rev,'revLevel')/64));
+  if(cOn) to(cb, get(tb,'chorus')/127*Math.min(1,get(cho,'choLevel')/80));
+  // the sends inside the tone, and a delay or chorus among the layer's own effect, the tone's effect and the insert effect
+  const S=a=>simM.get(a)??0; for(let p=0;p<4;p++) if(S(TTONE_NAME(i)+tOff('pmt')+2+9*p)){ const q=TTONE_NAME(i)+tOff('part',p); if(rOn) to(revSend,S(q+21)/127*get(rev,'revLevel')/127); if(cOn) to(cb,S(q+20)/127*Math.min(1,get(cho,'choLevel')/80)); }
+  for(const b of [get(tb,'followMfx')? ezToneFx(i) : i<4? PMFX(i) : null, get(tb,'outAssign')? PIFX : null]) if(b!=null && S(b+1)) for(const [k,bus] of [['delay',dlySend],['chorus',choSend]]){ const T=ezType(k,S(b)); if(!T || T.sw && ezNib(S,mfxParamAddr(b,T.sw))===32768) continue; for(const n of T.wet) to(bus,Math.min(1,(ezNib(S,mfxParamAddr(b,n))-32768)/(/Balance$/.test(MFX_TYPES[S(b)][1][n-1][0])?50:127))); }
+}
+// Arpeggio of the preview: the held keys one after another, on the layers set to arpeggiate.
+const arpKeys=[], keysDown=new Set(); let arpT=0, arpI=0; const arpLayer=i=>!!get(ZONE(i),'zArp');
+function arpStep(){
+  voiceOff('arp'); if(!get(PARP,'arpHold')) arpKeys.splice(0,99,...arpKeys.filter(n=>keysDown.has(n))); if(!arpKeys.length || !get(PARP,'arpSw')) return arpStop();
+  const m=get(PARP,'arpMotif'), up=[...arpKeys].sort((a,b)=>a-b), oct=get(PARP,'arpOct')-64; let L=m===4? [...arpKeys] : up;
+  if(oct) L=range(0,Math.abs(oct),o=>L.map(n=>n+12*o*Math.sign(oct))).flat(); if(m===1) L.reverse(); if(m===2 && L.length>2) L=[...L,...L.slice(1,-1).reverse()];
+  const n=L[m===3? Math.floor(Math.random()*L.length) : arpI%L.length], t=60/(get(COMMON,'pTempo')||120)*[1,.5,.75,.25,.375,.125][get(PARP,'arpGrid')]*1000; arpI++;
+  voiceOn(n,arpLayer,'arp'); setTimeout(()=>voiceOff('arp'),t*Math.max(.1,Math.min(.95,get(PARP,'arpDur')/100))); arpT=setTimeout(arpStep,t);
+}
 function noteOn(note){
-  if(!demo) return; audio(); if(AC.state==='suspended') AC.resume();
-  noteOff(note); const now=AC.currentTime, vs=[];
+  if(!demo) return; const fresh=!keysDown.size; keysDown.add(note); if(!get(PARP,'arpSw')) return voiceOn(note);
+  if(fresh) arpKeys.length=0;  // with Hold on, the next keys replace the ones left playing
+  voiceOn(note,i=>!arpLayer(i)); if(!arpKeys.includes(note)) arpKeys.push(note); if(!arpT){ arpI=0; arpStep(); }
+}
+function arpStop(){ clearTimeout(arpT); arpT=0; arpKeys.length=0; voiceOff('arp'); }
+function noteOff(note){ voiceOff(note); keysDown.delete(note); if(get(PARP,'arpHold')) return; const k=arpKeys.indexOf(note); if(k>=0) arpKeys.splice(k,1); if(!arpKeys.length && arpT) arpStop(); }
+function voiceOn(note, layers=()=>true, key=note){
+  audio(); if(AC.state==='suspended') AC.resume();
+  voiceOff(key); const now=AC.currentTime, vs=[];
   for(let i=0;i<5;i++){
-    const tb=PTONE(i), zb=ZONE(i); if(solo==null? !get(zb,'zOn') : i!==solo) continue;
+    const tb=PTONE(i), zb=ZONE(i); if(solo==null? !get(zb,'zOn') : i!==solo) continue; if(!layers(i)) continue;
     if(note<get(zb,'zLo')||note>get(zb,'zHi')) continue;
     const tone=toneOf(i), edited=simEdited[i], sh=voiceShape(tone.t?tone.t.cat:'');
-    const n = note + (get(tb,'octave')-64)*12 + (get(tb,'coarse')-64);
+    const n = note + (get(tb,'octave')-64)*12 + (get(tb,'coarse')-64) + (mem.has(SYS_COMMON+4)? get(SYS_COMMON,'mKey')-64 : 0);
     const f = 440*Math.pow(2,(n-69)/12 + (get(tb,'fine')-64)/1200);
     const k = (key,amt)=>Math.pow(2,(get(tb,key)-64)/amt);
-    if(edited){ const lv=AC.createGain(); lv.gain.value=Math.pow(get(tb,'level')/127,2)*Math.pow(get(COMMON,'pLevel')/127||0.8,2)*1.4; lv.connect(master); const rs=AC.createGain(); rs.gain.value=get(tb,'reverb')/127; lv.connect(rs); rs.connect(revSend); vs.push(...toneVoice(i,f,100,now,lv)); continue; }
+    if(edited){ const lv=AC.createGain(); lv.gain.value=Math.pow(get(tb,'level')/127,2)*Math.pow(get(COMMON,'pLevel')/127||0.8,2)*1.4; lv.connect(master); fxSends(lv,i); vs.push(...toneVoice(i,f,100,now,lv)); continue; }
     const a=sh.a*k('attack',14), d=sh.d*k('decay',14), r=sh.r*k('release',14);
     const lvl=Math.pow(get(tb,'level')/127,2)*0.22*Math.pow(get(COMMON,'pLevel')/127||0.8,2);
     const g=AC.createGain(); g.gain.setValueAtTime(0,now); g.gain.linearRampToValueAtTime(lvl,now+a); g.gain.setTargetAtTime(lvl*sh.s,now+a,d/3+.001);
@@ -1295,12 +1346,12 @@ function noteOn(note){
     if(sh.det){ const o=AC.createOscillator(); o.type=sh.wave; o.frequency.value=f; o.detune.value=-sh.det; o.connect(flt); o.start(now); oscs.push(o); }
     const vd=get(tb,'vibDepth')-64; if(vd>0){ const l=AC.createOscillator(), lg=AC.createGain(); l.frequency.value=5*k('vibRate',20); lg.gain.value=vd/64*30; l.connect(lg); oscs.forEach(o=>lg.connect(o.detune)); l.start(now); oscs.push(l); }
     flt.connect(g); g.connect(pan); pan.connect(master);
-    const rs=AC.createGain(); rs.gain.value=get(tb,'reverb')/127; pan.connect(rs); rs.connect(revSend);
+    fxSends(pan,i); if(get(tb,'porta')===1 && lastHz[i]) for(const o of oscs) if(Math.abs(o.frequency.value-f)<.01){ o.frequency.setValueAtTime(lastHz[i],now); o.frequency.exponentialRampToValueAtTime(f,now+.02+Math.min(127,get(tb,'portaTime'))/127*.5); } lastHz[i]=f;
     vs.push({oscs,g,r});
   }
-  voices.set(note,vs);
+  voices.set(key,vs);
 }
-function noteOff(note){ const vs=voices.get(note); if(!vs) return; voices.delete(note); const now=AC.currentTime;
+function voiceOff(key){ const vs=voices.get(key); if(!vs) return; voices.delete(key); const now=AC.currentTime;
   for(const v of vs){ v.g.gain.cancelScheduledValues(now); v.g.gain.setValueAtTime(v.g.gain.value,now); v.g.gain.setTargetAtTime(0,now,v.r/3+.005); v.oscs.forEach(o=>o.stop(now+v.r*2+.1)); } }
 
 let kbBase=60;
@@ -1370,9 +1421,9 @@ const SP = {
   // Master Comp
   cSw:{o:0x00,opts:ON_OFF}, cSplitLo:{o:0x13,opts:SPLIT_F}, cSplitHi:{o:0x14,opts:SPLIT_F},
   // Chorus / Reverb heads (same layout for system and program)
-  choSw:{o:0x00,opts:ON_OFF}, choType:{o:0x01,opts:['Chorus','CE-1','SDD-320','Delay','T-Ctrl Delay','Delay → Tremolo','2-Tap Pan Delay','3-Tap Pan Delay','Type 9']},
+  choSw:{o:0x00,opts:ON_OFF}, choType:{o:0x01,opts:['Off','Chorus','CE-1','SDD-320','Delay','T-Ctrl Delay','Delay → Tremolo','2-Tap Pan Delay','3-Tap Pan Delay','JUNO-106 Chorus']},
   choLevel:{o:0x02,min:0,max:127,def:64}, choRevSend:{o:0x03,min:0,max:127,def:0},
-  revSw:{o:0x00,opts:ON_OFF}, revType:{o:0x01,opts:['Integra','Warm Hall','Hall','GS','SRV2000','GM2 Reverb','Type 7']},
+  revSw:{o:0x00,opts:ON_OFF}, revType:{o:0x01,opts:['Off','Integra','Warm Hall','Hall','GS','SRV2000','SRV2000 Nonlinear','GM2 Reverb']},
   revLevel:{o:0x02,min:0,max:127,def:64},
   // program common sources
   pChoSrc:{o:0x13,opts:['Program','System']}, pRevSrc:{o:0x14,opts:['Program','System']},
@@ -1390,11 +1441,15 @@ Object.assign(P, SP);
 // Per-type parameter names, in the Parameter Guide's order. Each maps to Parameter 1, 2, 3...
 // (Roland doesn't publish the slot numbers for the AX-Edge; raw values are shown.)
 const DLY=['Delay sync','Delay time (ms)','Delay time (note)','Feedback','HF damp'];
-const CHO_PARAMS = [['Rate','Depth','Feedback'],['Intensity'],['Mode'],DLY,DLY,['Input',...DLY,'Tremolo on','Tremolo wave','Tremolo sync','Tremolo rate (Hz)','Tremolo rate (note)','Tremolo depth'],
-  [...DLY,'Delay 1 pan','Delay 2 pan','Delay 1 level','Delay 2 level'],[...DLY,'Delay 1 pan','Delay 2 pan','Delay 3 pan','Delay 1 level','Delay 2 level','Delay 3 level'],[]];
-const REV_PARAMS = [['Type','Pre delay','Time','Density','Diffusion','LF damp','HF damp','Spread','Tone'],['Pre delay','Time','Pre LPF','Pre HPF','Pre-loop LPF','Diffusion','HF damp freq','HF damp ratio'],
-  ['Pre delay','Time','Pre LPF','Pre HPF','Pre-loop LPF','Diffusion','HF damp freq','HF damp ratio','LF damp freq','LF damp gain','HF damp freq 2','HF damp gain'],['Character','Pre LPF','Level','Feedback'],
-  ['Selection','Pre delay','Time','HF damp','Density','Attack gain','Attack time','ER density','ER level','Low freq','Low gain','Mid freq','Mid gain','Mid Q','High freq','High gain'],[],[]];
+// Type 0 is Off. Names and order from the Parameter Guide (eng03), pages 32-35.
+const CHO_PARAMS = [[],['Rate','Depth','Feedback'],['Intensity'],['Mode'],DLY,[...DLY.slice(0,3),'Acceleration',...DLY.slice(3)],['Input',...DLY,'Tremolo on','Tremolo wave','Tremolo sync','Tremolo rate (Hz)','Tremolo rate (note)','Tremolo depth'],
+  [...DLY,'Delay 1 pan','Delay 2 pan','Delay 1 level','Delay 2 level'],[...DLY,'Delay 1 pan','Delay 2 pan','Delay 3 pan','Delay 1 level','Delay 2 level','Delay 3 level'],['Mode','Noise level']];
+const REV_PARAMS = [[],['Type','Pre delay','Time','Density','Diffusion','LF damp','HF damp','Spread','Tone'],['Pre delay','Time','Pre LPF','Pre HPF','Pre-loop LPF','Diffusion','HF damp freq','HF damp ratio'],
+  ['Pre delay','Time','Size','High cut','Density','Diffusion','LF damp freq','LF damp gain','HF damp freq','HF damp gain'],['Character','Pre LPF','Level','Feedback'],
+  ['Selection','Pre delay','Time','HF damp','Density','Attack gain','Attack time','ER density','ER level','Low freq','Low gain','Mid freq','Mid gain','Mid Q','High freq','High gain','High Q'],
+  ['Pre delay','Time','Gate time','Low freq','Low gain','Mid freq','Mid gain','Mid Q','High freq','High gain','High Q'],['Character','Time']];
+// Which family a type of the shared chorus/delay unit belongs to.
+const choKind = t => t>=4 && t<=8 ? 'delay' : t>0 ? 'chorus' : null;
 const fxParamAddr = (base, isCho, n) => base + (isCho?4:3) + (n-1)*4;  // n = 1..20
 const getFx = (a) => { let v=0; for(let i=0;i<4;i++) v=(v<<4)|((mem.get(a+i)??0)&15); return v-32768; };
 function setFx(a, s){ const v=Math.max(-20000,Math.min(20000,s))+32768; const bytes=[(v>>12)&15,(v>>8)&15,(v>>4)&15,v&15]; write(a,bytes); if(isProgAddr(a)){ bytes.forEach((_,i)=>dirty.add(a+i)); updateDirty(); } lastSysEdit=Date.now(); }
@@ -1415,7 +1470,7 @@ async function loadSystem(quiet){
   if(!connected) return;
   const before = quiet? sysSnapshot() : null;
   const q=!!quiet; for(const [b,n] of [[SYS_COMMON,0x16],[SYS_CTRL,0x19],[SYS_CHO,0x54],[SYS_REV,0x53],[SYS_EQ,0x0F],[SYS_COMP,0x15],[COMMON+0x13,2]]) await request(b,n,600,q);
-  if(!quiet || sysSnapshot()!==before){ if(Date.now()-lastSysEdit>2500) renderSystem(); }
+  if(!quiet || sysSnapshot()!==before && Date.now()-lastSysEdit>2500) renderSystem();
 }
 function sysSnapshot(){ let s=''; for(const [b,n] of [[SYS_COMMON,0x16],[SYS_CTRL,0x19],[SYS_CHO,0x54],[SYS_REV,0x53],[SYS_EQ,0x0F],[SYS_COMP,0x15],[COMMON+0x13,2]]) for(let i=0;i<n;i++) s+=(mem.get(b+i)??'.')+','; return s; }
 
@@ -1477,6 +1532,7 @@ const fxShowAll={cho:false,rev:false}, fxOpen={cho:false,rev:false};
 function renderSystem(){
   const v=$('sysView'); const keep=v.scrollTop; v.innerHTML='';
   if(!connected){ v.append(el('div',{class:'hint'},'Connect the keytar (or start the demo) to see its global settings.')); return; }
+  if(opts.simple){ renderSimpleSystem(v); v.scrollTop=keep; return; }
   const C=SYS_COMMON, K=SYS_CTRL, E=SYS_EQ, M=SYS_COMP;
   const grid=el('div',{class:'sgrid'});
   const cards = {
@@ -1969,10 +2025,10 @@ function fxSources(){
   for(const [kind,label] of [['cho','Chorus / delay'],['rev','Reverb']]){
     const isCho=kind==='cho', sys=get(COMMON,isCho?'pChoSrc':'pRevSrc')===1, base=isCho?(sys?SYS_CHO:PRG_CHO):(sys?SYS_REV:PRG_REV);
     const sw=isCho?'choSw':'revSw', tp=get(base,isCho?'choType':'revType');
-    rows.push({key:kind, label, playing:true, on:!!get(base,sw), sys,
+    rows.push({key:kind, label, playing:true, on:!!get(base,sw) && tp>0, sys,
       what:(P[isCho?'choType':'revType'].opts[tp]||'Type '+(tp+1))+(sys? ' · from Global settings' : ' · this program\'s own'),
       note: sys? 'This program uses the system '+(isCho?'chorus/delay':'reverb')+', so this switch is the same one as in Global settings and affects every program set to System.' : 'This program uses its own '+(isCho?'chorus/delay':'reverb')+', so the one in Global settings does not affect it.',
-      set(v){ set(base,sw,v?1:0); } });
+      set(v){ set(base,sw,v?1:0); if(v && !tp) set(base,isCho?'choType':'revType',1); } });
   }
   return rows;
 }
@@ -2143,11 +2199,11 @@ const PROG_BLOCKS = [[A(0,0,0,0),0x37], ...range(0,4,i=>[A(0,0,0x10+i,0),0x37]),
   ...range(0,3,k=>[A(0,0,0x30+2*k,0),MFX_SIZE]), ...range(0,4,i=>[A(0,0,0x40+i,0),0x22]), [A(0,0,0x50,0),MFX_SIZE],
   [A(0,0,0x52,0),0x54], [A(0,0,0x53,0),0x53], [A(0,0,0x54,0),9], [A(0,0,0x55,0),8], [A(0,0,0x38,0),MFX_SIZE,1]];  // 1: skipped when the keytar doesn't send it (layer 5 effect)
 const SYS_BLOCKS = [[SYS_COMMON,0x16],[SYS_CTRL,0x19],[SYS_CHO,0x54],[SYS_REV,0x53],[SYS_EQ,0x0F],[SYS_COMP,0x15]];
-function snapshotOrig(){ orig.clear(); for(const [o,n] of PROG_BLOCKS) for(let i=0;i<n;i++){ const a=TEMP+o+i; if(mem.has(a)) orig.set(a,mem.get(a)); } 
+function snapshotOrig(){ ezGen++; orig.clear(); for(const [o,n] of PROG_BLOCKS) for(let i=0;i<n;i++){ const a=TEMP+o+i; if(mem.has(a)) orig.set(a,mem.get(a)); } 
   dropProgHist();
   comparing=false; updateUndo(); }
 // A new program: its edits can't be undone any more, but global settings changes still can.
-function dropProgHist(){ for(const h of [hist,redoHist]){ const k=h.filter(e=>e.every(r=>isSysAddr(r.a))); h.length=0; h.push(...k); } }
+function dropProgHist(){ for(const h of [hist,redoHist]){ const k=h.filter(e=>!e.back && e.every(r=>isSysAddr(r.a))); h.length=0; h.push(...k); } }
 const isSysAddr = a => a>=SYS && a<SYS+A(0,0,6,0);
 function recordWrite(addr, bytes){
   if(te && inTone(addr)) return teRecord(addr, bytes);
@@ -2173,7 +2229,7 @@ function applyRuns(runs, which){
 }
 // The change can belong to any tab, so refresh the program view and whichever tab is open.
 function rerenderAll(){ render(); if(sysTab==='system') renderSystem(); if(sysTab==='play' && !playActive) renderPlay(); }
-function undo(){ if(comparing) stopCompare(); stopSolo(); const e=hist.pop(); if(!e) return; const d=describeEntry(e,'old'); redoHist.push(e); e.t=0; applyRuns(e,'old'); updateUndo(); undoBubble('Undid',d,$('btnUndo')); }
+function undo(){ if(comparing) stopCompare(); stopSolo(); const e=hist.pop(); if(!e) return; if(e.back) return surpriseBack(e.back); const d=describeEntry(e,'old'); redoHist.push(e); e.t=0; applyRuns(e,'old'); updateUndo(); undoBubble('Undid',d,$('btnUndo')); }
 function redo(){ if(comparing) stopCompare(); stopSolo(); const e=redoHist.pop(); if(!e) return; const d=describeEntry(e,'now'); hist.push(e); applyRuns(e,'now'); updateUndo(); undoBubble('Redid',d,$('btnRedo')); }
 
 // Names for every editable setting, so undo and redo can say what they changed.
@@ -2417,16 +2473,18 @@ async function runDoctor(){
 const doctorText = () => (doctorOut||[]).map(r=>({ok:'OK  ',warn:'WARN',bad:'FAIL'}[r.st]+'  '+r.t+(r.fix?'\n      '+r.fix:''))).join('\n');
 
 /* ===================== TOOLS: modal ===================== */
-let toolTab = ['conn','learn','backup','options','log'].includes(localStorage.toolTab)? localStorage.toolTab : 'conn', logFilter='all', logPaused=false;
-const TOOL_TABS=[['conn','Connection'],['learn','Tips'],['backup','Backup'],['options','Options'],['log','MIDI log']];
-function openTools(tab){ if(tab) { toolTab=tab; localStorage.toolTab=tab; } $('toolsModal').classList.add('show'); renderTools(); }
+let toolTab = 'options', logFilter='all', logPaused=false;
+// Options comes first and is what Tools opens with. The tab stays as you left it until the app is closed.
+const TOOL_TABS=[['options','Options'],['conn','Connection'],['learn','Tips'],['backup','Backup'],['tones','Import tones'],['log','MIDI log']];
+function openTools(tab){ if(tab) toolTab=tab; $('toolsModal').classList.add('show'); renderTools(); }
 function renderTools(){
   if(!$('toolsModal').classList.contains('show')) return;
-  $('toolTabs').replaceWith(Object.assign(subtabs(TOOL_TABS, toolTab, k=>{ toolTab=k; localStorage.toolTab=k; renderTools(); }),{id:'toolTabs'}));
+  $('toolTabs').replaceWith(Object.assign(subtabs(TOOL_TABS, toolTab, k=>{ toolTab=k; renderTools(); }),{id:'toolTabs'}));
   document.querySelectorAll('#toolsModal .tpane').forEach(p=>p.style.display = p.dataset.p===toolTab?'':'none');
   if(toolTab==='conn') renderDoctor();
   if(toolTab==='learn') renderLearn();
   if(toolTab==='backup') renderBackup();
+  if(toolTab==='tones') renderToneImport(true);
   if(toolTab==='options') renderOptions();
   if(toolTab==='log') renderLog();
 }
@@ -2545,6 +2603,7 @@ Voice reserve|polyphony notes|program.setup
 Key & velocity zone|split layer fade|program.setup
 Receives|midi filter|program.setup
 MIDI out (master keyboard)|external synth mkb|program.setup
+Simple mode|easy beginner basic fewer big buttons sliders|tools.options
 App language|translate english deutsch español français|tools.options
 Look|theme dark light high contrast color|tools.options
 Reduce motion|animation|tools.options
@@ -2557,6 +2616,7 @@ Back up|backup file save all|tools.backup
 Restore|backup load|tools.backup
 Undo last save|revert|tools.backup
 Export this program|share file|tools.backup
+Import tones|zenology svz bin file user tones|tools.tones
 Connection check|not working usb bluetooth|tools.conn
 MIDI Link|follow preset pedal another device switch|tools.conn
 Stop all notes|stuck hanging panic|tools.conn
@@ -2599,6 +2659,7 @@ function renderLearn(){
 async function jumpTo(tab, sub, target){
   if(!connected) return toast('Connect the keytar or start the demo first');
   $('toolsModal').classList.remove('show');
+  if(opts.simple && tab!=='play'){ setOpt('simple',false); toast('Simple mode is off. It\'s in Tools › Options.'); }  // the setting isn't on the simple screens
   if(tab==='system'){ sysSub=sub; localStorage.sysSub=sub; } else { progSub=sub; localStorage.progSub=sub; render(); }
   await setTab(tab); $('main').scrollTop=0;
   const t=target && sysTab===tab && document.querySelector(target); if(t) flashRow(t.closest('.hwrow')||t);
@@ -2615,12 +2676,13 @@ async function keepAwake(tell){
   catch(e){ if(tell) toast('This browser can\'t keep the screen on here'); }
 }
 function applyOpts(){
-  const h=document.documentElement; h.dataset.theme=themeOf(opts.theme); h.classList.toggle('calm',opts.calm);
+  const h=document.documentElement; h.dataset.theme=themeOf(opts.theme); h.classList.toggle('calm',opts.calm); h.classList.toggle('simple',opts.simple);
   native({cmd:'theme',mode:opts.theme,light:h.dataset.theme==='light'});
 }
 function setOpt(k,v){
   opts[k]=v; localStorage.opts=JSON.stringify(opts); applyOpts();
   if(k==='awake') keepAwake(true);
+  if(k==='simple'){ stopSolo(); if(connected) rerenderAll(); $('main').scrollTop=0; }
   if(k==='midC'){ buildKeyboard(); if(connected) rerenderAll(); }
   if(k==='step') renderList();
   if(k==='lang') applyLang();
@@ -2635,6 +2697,7 @@ function renderOptions(){
   const themes=el('div',{class:'themes',role:'group','aria-label':'Theme'}, ...[['dark','Dark','#171a21','#f1f3f7','#ff5a36'],['light',lang==='en'?'Light':'Light theme','#ffffff','#14171d','#c93812'],['contrast','High contrast','#000000','#ffffff','#ffd60a'],['auto','Match device','linear-gradient(90deg,#fff 50%,#171a21 50%)','#14171d','#ff5a36']]
     .map(([k,n,bg,fg,ac])=>el('button',{class:opts.theme===k?'on':'','data-o':'theme-'+k,'aria-pressed':String(opts.theme===k),onclick:()=>setOpt('theme',k)}, el('i',{'aria-hidden':'true',style:{background:bg,color:fg,'--sw':ac}},'Aa'), n)));
   box.append(
+    el('div',{class:'scard'}, onoff('simple','Simple mode','Play, Sound and Global show just a few big sliders and buttons. Nothing is lost: turn it off to see every control again.')),
     el('div',{class:'scard'}, el('div',{class:'sh'},'Language'), pick('lang','App language','Names printed on the keytar or shown on its screen stay in English.',[['auto','Match device'],...Object.entries(LANGS)])),
     el('div',{class:'scard'}, el('div',{class:'sh'},'Look'), themes, el('div',{class:'hint'},'Match device follows the light or dark setting of your phone or computer.'),
       onoff('calm','Reduce motion','Turns off sliding, fading and shaking.')),
@@ -2768,14 +2831,15 @@ function answerUnsaved(a){ $('unsavedModal').classList.remove('show'); const r=u
 /* ===================== PLAY (XY pad) ===================== */
 // Drag on the pad: X and Y each move a sound setting live. Nothing counts as an unsaved edit unless you press "Keep".
 const play = Object.assign({x:'cutoff', y:'reso', layer:'all', spring:false}, JSON.parse(localStorage.play||'{}'));
-if(play.v!==2){ play.spring=false; play.v=2; }  // spring back now starts off
+if(play.v!==2 && play.v!==3){ play.spring=false; play.v=2; }  // spring back now starts off
+if(play.v===2){ if(play.x==='coarse' && play.y==='fine') play.x='vibDepth'; play.v=3; }  // the Pitch preset used to jump in semitones left to right
 const savePlay = () => localStorage.play = JSON.stringify(play);
 function liveSet(base,key,v){ const p=P[key], a=base+p.o; const bytes = p.nib? range(0,p.nib-1,i=>(v>>(4*(p.nib-1-i)))&15) : [v&127]; histMute++; try{ write(a,bytes); } finally{ histMute--; } }
 function liveFx(a,v){ const w=Math.max(-20000,Math.min(20000,v))+32768; histMute++; try{ write(a,[(w>>12)&15,(w>>8)&15,(w>>4)&15,w&15]); } finally{ histMute--; } }
 const PLAY_TONE = [['cutoff','Brightness'],['reso','Resonance'],['attack','Attack'],['decay','Decay'],['release','Release'],['level','Volume'],['pan','Pan'],
   ['reverb','Reverb send'],['chorus','Chorus send'],['vibDepth','Vibrato depth'],['vibRate','Vibrato speed'],['fine','Fine tune'],['coarse','Pitch (semitones)'],['portaTime','Glide time']];
-const PLAY_PRESETS = [['Filter','cutoff','reso'],['Space','reverb','chorus'],['Shape','attack','release'],['Wobble','vibRate','vibDepth'],['Pitch','coarse','fine'],['Mix','level','pan']];
-const playLayers = () => play.layer==='all' ? range(0,4,i=>i).filter(i=>get(ZONE(i),'zOn')) : [+play.layer];
+const PLAY_PRESETS = [['Filter','cutoff','reso'],['Space','reverb','chorus'],['Shape','attack','release'],['Vibrato','vibRate','vibDepth'],['Pitch','vibDepth','fine'],['Mix','level','pan']];
+const playLayers = () => play.layer==='all' || opts.simple ? range(0,4,i=>i).filter(i=>get(ZONE(i),'zOn')) : [+play.layer];
 // The layer whose effect settings the pad can reach: the chosen layer, or the first one that's on.
 function playFxLayer(){ const L=playLayers().filter(i=>i<4); const i = L.length? L[0] : null; return (i!=null && !get(PTONE(i),'followMfx'))? i : null; }
 function playOptions(){
@@ -2844,15 +2908,16 @@ function trailLoop(){
 function renderPlay(){
   const v=$('playView'); if(!v || sysTab!=='play') return; closeNudge(); v.innerHTML='';
   if(!connected){ v.append(el('div',{class:'hint'},'Connect the keytar (or start the demo) to play with its sounds.')); return; }
-  const opts=playOptions(); if(!opts.some(o=>o.id===play.x)) play.x='cutoff'; if(!opts.some(o=>o.id===play.y)) play.y='reso';
-  const mkSel=(axis)=>{ const s=el('select',{}); let grp=null, cur=null; for(const o of opts){ if(o.group!==grp){ grp=o.group; cur=el('optgroup',{label:grp}); s.append(cur); } cur.append(el('option',{value:o.id},o.label)); }
+  const simple=opts.simple, choices=playOptions(); if(!choices.some(o=>o.id===play.x)) play.x='cutoff'; if(!choices.some(o=>o.id===play.y)) play.y='reso';
+  if(simple && !PLAY_PRESETS.slice(0,5).some(([,x,y])=>x===play.x && y===play.y)){ play.x='cutoff'; play.y='reso'; }
+  const mkSel=(axis)=>{ const s=el('select',{}); let grp=null, cur=null; for(const o of choices){ if(o.group!==grp){ grp=o.group; cur=el('optgroup',{label:grp}); s.append(cur); } cur.append(el('option',{value:o.id},o.label)); }
     s.value=play[axis]; s.onchange=()=>{ play[axis]=s.value; savePlay(); renderPlay(); }; return s; };
   // which layers
   const lay=el('div',{class:'seg playlay'}); [['all','All on'],...range(0,4,i=>[String(i),'L'+(i+1)])].forEach(([k,l])=>{ const on = k==='all' || get(ZONE(+k),'zOn');
     const b=el('button',{class:(String(play.layer)===k?'on ':'')+(on?'':'dim'),style:k==='all'?{}:{'--lc':`var(${LAYER_COLORS[+k]})`}},l); b.onclick=()=>{ play.layer=k; savePlay(); renderPlay(); }; lay.append(b); });
   // quick presets
-  const pre=el('div',{class:'chips playpre'}, ...PLAY_PRESETS.map(([n,x,y])=>{ const c=el('button',{class:'chip'+(play.x===x&&play.y===y?' on':'')},n); c.onclick=()=>{ play.x=x; play.y=y; savePlay(); renderPlay(); }; return c; }));
-  const fxk=playFxLayer(); if(fxk!=null){ const [,ps]=MFX_TYPES[Math.min(90,get(PMFX(fxk),'mfxType'))]; const ids=playOptions().filter(o=>o.id.startsWith('mfx')).map(o=>o.id);
+  const pre=el('div',{class:'chips playpre'}, ...PLAY_PRESETS.slice(0,simple?5:6).map(([n,x,y])=>{ const c=el('button',{class:'chip'+(play.x===x&&play.y===y?' on':'')},n); c.onclick=()=>{ play.x=x; play.y=y; savePlay(); renderPlay(); }; return c; }));
+  const fxk=playFxLayer(); if(fxk!=null && !simple){ const [,ps]=MFX_TYPES[Math.min(90,get(PMFX(fxk),'mfxType'))]; const ids=playOptions().filter(o=>o.id.startsWith('mfx')).map(o=>o.id);
     if(ids.length>=2){ const pick=playFxPair(fxk, ids); const c=el('button',{class:'chip'+(play.x===pick[0]&&play.y===pick[1]?' on':'')},'Effect'); c.onclick=()=>{ play.x=pick[0]; play.y=pick[1]; savePlay(); renderPlay(); }; pre.append(c); } }
   const name = curProg!=null? `${progLabel(curProg)}  ${progNames[curProg]||''}` : '';
   const openList=()=>{ if(tourPhone()) document.body.classList.add('drawer'); };
@@ -2865,6 +2930,7 @@ function renderPlay(){
     el('div',{class:'pax px'}, el('span',{},playLabel(play.x)+' →'), el('b',{id:'padXv'})),
     el('div',{class:'pax py'}, el('span',{},playLabel(play.y)+' ↑'), el('b',{id:'padYv'})));
   v.append(pad);
+  if(simple) v.append(el('div',{class:'simtop'}, ezReset(), el('button',{class:'primary hideMobile',id:'playSave',style:{display:dirty.size?'':'none'},onclick:save},'Save')), ezExit()); else {
   // exact values: type a number or step it, one axis at a time
   const mkNum=(axis)=>{ const T=playTargets(play[axis])[0]; if(!T) return el('small',{},'Not available on this layer');
     const put=raw=>{ const X=playTargets(play[axis]), was=liveBytes(X), val=Math.max(T.min,Math.min(T.max,raw)); X.forEach(t=>t.write(val)); pushLive(was,true); playPos=currentPos(); drawPadReadout(playTargets(play.x),playTargets(play.y)); };
@@ -2882,14 +2948,14 @@ function renderPlay(){
   const keep=el('button',{onclick:()=>{ const pos=playPos||currentPos(); const X=playTargets(play.x), Y=playTargets(play.y); for(const t of X) t.commit(axisValue([t],pos[0])); for(const t of Y) t.commit(axisValue([t],pos[1])); toast('Kept as an edit. Press Save to store it.'); }},'Keep as edit');
   const psave=el('button',{class:'primary',id:'playSave',style:{display:dirty.size?'':'none'},onclick:save},'Save');
   v.append(el('div',{class:'playfoot'}, voiceSeg(renderPlay), el('div',{class:'spacer'}), reset, keep, psave), el('div',{class:'playfoot'}, el('label',{class:'springlbl'}, spring, el('span',{},'Spring back when you let go')), el('div',{class:'spacer'}), el('button',{class:'ghost',onclick:stopNotes,title:'Silences any note that keeps ringing.'},'Stop all notes')));
-  v.append(el('div',{class:'hint',style:{marginTop:'8px'}}, fxk==null && playLayers().some(i=>i<4)? 'Tip: to put effect settings on the pad, set this layer\'s effect to Custom in Sound › Effects.' : 'Drag on the pad while you play, or tap a number for exact values. Changes are live and reset when you change program, unless you press Keep as edit.'));
+  v.append(el('div',{class:'hint',style:{marginTop:'8px'}}, fxk==null && playLayers().some(i=>i<4)? 'Tip: to put effect settings on the pad, set this layer\'s effect to Custom in Sound › Effects.' : 'Drag on the pad while you play, or tap a number for exact values. Changes are live and reset when you change program, unless you press Keep as edit.')); }
   // size the trail canvas and wire pointer events
   requestAnimationFrame(()=>{ const c=$('padTrail'); if(!c) return; const r=pad.getBoundingClientRect(); c.width=r.width*devicePixelRatio; c.height=r.height*devicePixelRatio; });
   playPos=currentPos(); drawPadReadout(playTargets(play.x), playTargets(play.y));
   const posOf=e=>{ const r=pad.getBoundingClientRect(); return [Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)), Math.max(0,Math.min(1,1-(e.clientY-r.top)/r.height))]; };
   pad.onpointerdown=e=>{ e.preventDefault(); try{ pad.setPointerCapture(e.pointerId); }catch(err){} closeNudge(); playActive=true; pad.classList.add('active'); snapshotPlay(); padBefore=liveBytes([...playTargets(play.x), ...playTargets(play.y)]); const [x,y]=posOf(e); applyPad(x,y); trail.push({x,y,t:performance.now()}); if(!trailRaf) trailLoop(); };
   pad.onpointermove=e=>{ if(!playActive) return; const [x,y]=posOf(e); applyPad(x,y); trail.push({x,y,t:performance.now()}); };
-  const up=()=>{ if(!playActive) return; playActive=false; pad.classList.remove('active'); if(play.spring){ restorePlay(); playPos=currentPos(); drawPadReadout(playTargets(play.x), playTargets(play.y)); } else { playSnap=null; pushLive(padBefore); } };
+  const up=()=>{ if(!playActive) return; playActive=false; pad.classList.remove('active'); if(simple){ const pos=playPos, X=playTargets(play.x), Y=playTargets(play.y); restorePlay(); histGroup(()=>{ for(const [T,f] of [[X,pos[0]],[Y,pos[1]]]) for(const t of T) t.commit(Math.round(t.min+f*(t.max-t.min))); }); } else if(play.spring){ restorePlay(); playPos=currentPos(); drawPadReadout(playTargets(play.x), playTargets(play.y)); } else { playSnap=null; pushLive(padBefore); } };
   pad.onpointerup=up; pad.onpointercancel=up; pad.onlostpointercapture=up;
 }
 
@@ -2898,10 +2964,10 @@ const tourPhone = () => matchMedia('(max-width:820px)').matches;
 const tourNav = k => tourPhone()? document.querySelector(`#bnav [data-b=${k}]`) : k==='tools'? $('btnSettings') : document.querySelector(`.tabs [data-t=${k}]`);
 const TOUR = [
   {tab:'program', at:()=>tourPhone()? $('btnDrawer') : document.querySelector('aside'), title:'Programs', text:'All 320 programs, grouped by category. Pick one and the keytar switches to it. Star the ones you use most.'},
-  {tab:'program', at:()=>tourNav('program'), title:()=>progTab(), text:'Shape the program you picked: five layers, each with its own tone, plus effects, EQ, arpeggio and vocoder.'},
+  {tab:'program', at:()=>tourNav('program'), title:()=>progTab(), simple:'A few big sliders for the program you picked. Surprise me jumps to a random program and mixes up its sound. Undo takes you back.', text:'Shape the program you picked: five layers, each with its own tone, plus effects, EQ, arpeggio and vocoder.'},
   {tab:'program', at:()=>tourPhone()? $('hSave') : $('btnSave'), title:'Save', text:'You hear every change right away, but it only stays on the keytar once you press Save. Undo and redo are at the top of the screen.'},
-  {tab:'play', at:()=>tourNav('play'), title:'Play', text:'Drag on the pad to move two settings at once while you play, or tap a number below it for exact values. The arrows at the top change program.'},
-  {tab:'system', at:()=>tourNav('system'), title:'Global', text:'Settings for the whole keytar: tuning, master EQ, shared reverb, controllers and MIDI.'},
+  {tab:'play', at:()=>tourNav('play'), title:'Play', simple:'Drag on the pad to change the sound while you play.', text:'Drag on the pad to move two settings at once while you play, or tap a number below it for exact values. The arrows at the top change program.'},
+  {tab:'system', at:()=>tourNav('system'), title:'Global', simple:'Transpose, tuning and key feel for the whole keytar.', text:'Settings for the whole keytar: tuning, master EQ, shared reverb, controllers and MIDI.'},
   {tab:'program', at:()=>tourNav('tools'), title:'Tools', text:'Back up your keytar here before you save over anything. Tips explain what the knobs and buttons do and can find any setting. The connection check helps if it won\'t connect.'},
 ];
 let tourI=-1, tourBack='program';
@@ -2910,7 +2976,7 @@ function endTour(){ if(tourI<0) return; tourI=-1; $('tour').classList.remove('sh
 function showTour(i){
   if(i>=TOUR.length) return endTour(); tourI=i; const s=TOUR[i];
   if(sysTab!==s.tab) setTab(s.tab); $('main').scrollTop=0;
-  $('tourTitle').textContent=typeof s.title==='function'? s.title() : s.title; $('tourText').textContent=s.text;
+  $('tourTitle').textContent=typeof s.title==='function'? s.title() : s.title; $('tourText').textContent=opts.simple && s.simple || s.text;
   $('tourDots').innerHTML=''; TOUR.forEach((_,k)=>$('tourDots').append(el('i',{class:k===i?'on':''}))); $('tourSkip').style.display=i===TOUR.length-1?'none':''; $('tourNext').textContent=i===TOUR.length-1?'Done':'Next';
   placeTour(); $('tourNext').focus({preventScroll:true});
 }
